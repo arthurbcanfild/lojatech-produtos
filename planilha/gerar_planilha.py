@@ -168,8 +168,8 @@ def aba_vendas(wb):
              "Custo\n(R$)", "Liberação\nacelerada?", "Taxa (%)", "Taxa (R$)", "Você recebe\n(R$)",
              "Lucro\n(R$)", "Margem", "Prazo\n(dias)", "Libera em", "Situação"]
     cabecalho(ws, 4, nomes)
-    ws.row_dimensions[4].height = 34
-    larguras = [14, 34, 34, 11, 14, 11, 12, 10, 11, 13, 11, 10, 9, 12, 12]
+    ws.row_dimensions[4].height = 48
+    larguras = [14, 40, 34, 11, 14, 11, 12, 10, 11, 13, 11, 10, 9, 12, 12]
     for i, w in enumerate(larguras, start=1):
         ws.column_dimensions[chr(64 + i)].width = w
 
