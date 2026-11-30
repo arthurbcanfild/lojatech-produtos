@@ -1,0 +1,48 @@
+BOT DE DISCORD MULTIFUNÇÃO - COMO INSTALAR
+==========================================
+
+O que ele faz
+- Boas-vindas com mensagem e cargo automático para quem entra
+- Tickets: botão "Abrir ticket" cria um canal privado com a equipe; ao fechar, o histórico vai para o canal de registros
+- Painel de cargos: o membro clica e pega ou tira um cargo
+- Sorteios com botão de participar e escolha automática dos vencedores
+- Anúncios em destaque (embed) com cor e imagem
+- Moderação: /limpar, /castigo, /expulsar, /banir, com registro no canal de logs
+- Os botões continuam funcionando depois de reiniciar o bot
+
+1. CRIAR O BOT NO DISCORD
+   a) Entre em https://discord.com/developers/applications e clique em "New Application".
+   b) Na aba "Bot": clique em "Reset Token" e copie o token. Não mostre esse token para ninguém.
+   c) Ainda na aba "Bot", ative "Server Members Intent" e "Message Content Intent" e salve.
+
+2. COLOCAR O BOT NO SEU SERVIDOR
+   a) Aba "OAuth2" > "URL Generator": marque "bot" e "applications.commands".
+   b) Em "Bot Permissions", marque "Administrator" (mais simples) ou, se preferir, estas:
+      Manage Roles, Manage Channels, Kick Members, Ban Members, Moderate Members,
+      Manage Messages, View Channels, Send Messages, Embed Links, Attach Files, Read Message History.
+   c) Abra o link gerado e escolha o servidor.
+   d) Em Configurações do servidor > Cargos, arraste o cargo do bot para cima dos cargos que ele vai dar.
+
+3. INSTALAR E LIGAR
+   a) Instale o Python 3.10 ou mais novo (python.org). No Windows, marque "Add Python to PATH".
+   b) Abra o terminal na pasta do bot e rode:  pip install -r requirements.txt
+   c) Copie o arquivo config.exemplo.json, renomeie a cópia para config.json e cole o token no lugar do texto.
+   d) Rode:  python bot.py
+      Quando aparecer "Bot online como ...", ele está funcionando.
+
+4. CONFIGURAR PELO DISCORD
+   /ajuda               lista os comandos
+   /config logs         canal onde o bot registra tickets e punições
+   /config boas-vindas  canal, mensagem e cargo automático
+                        Na mensagem, use {membro}, {nome}, {servidor} e {contagem}
+   /painel ticket       publica o botão de atendimento (escolha o cargo da equipe)
+   /painel cargos       publica botões de até 5 cargos
+   /painel sorteio      cria um sorteio (duração em minutos)
+   /painel anuncio      publica um anúncio em destaque (use \n para pular linha)
+   Os comandos de configuração e painel aparecem só para administradores.
+
+IMPORTANTE
+- O bot fica online só enquanto o programa está rodando. Para ficar 24 horas, deixe um
+  computador ligado ou use uma hospedagem de bots em Python.
+- As configurações ficam no arquivo dados.json, na mesma pasta. Não apague se quiser mantê-las.
+- Se o token vazar, gere outro em "Reset Token" e troque no config.json.
