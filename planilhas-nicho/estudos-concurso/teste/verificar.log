@@ -1,0 +1,48 @@
+﻿1. Arquivo de entrega: Planilha-de-Estudos-para-Concurso.xlsx
+  calculado em 53s
+  entrega: 0 células com erro
+  OK  Registro H5 (% acerto 7/10): obtido=0.7 esperado=0.7
+  OK  Registro I5 (90 min = 1,5 h): obtido=1.5 esperado=1.5
+  OK  Registro H6 vazio: obtido='' esperado=''
+  OK  Painel B9 total de horas: obtido=np.float64(1.5) esperado=1.5
+  OK  Painel B8 dias até a prova: obtido=104.0 esperado=104
+  OK  Painel B6 segunda da semana atual: obtido=46356.0 esperado=46356
+  OK  Painel G20 Dir. Constitucional total: obtido=np.float64(1.5) esperado=1.5
+  OK  Painel L20 % acerto Dir. Constitucional: obtido=0.7 esperado=0.7
+  OK  Painel A25 (linha vazia, 9ª matéria): obtido='' esperado=''
+  OK  Revisões D5 (28/11 + 1): obtido=46355.0 esperado=46355
+  OK  Revisões J5 (28/11 + 30): obtido=46384.0 esperado=46384
+  OK  Revisões F5: obtido='Pendente' esperado='Pendente'
+  OK  Revisões L5: obtido='Agendada' esperado='Agendada'
+  OK  Revisões A6 vazio: obtido='' esperado=''
+  OK  Painel B14 revisões pendentes: obtido=1.0 esperado=1
+
+2. Cópia de teste com registros extras
+  calculado em 57s
+  teste: 0 células com erro
+  OK  Painel B6 início da semana: obtido=46349.0 esperado=46349
+  OK  Painel C6 fim da semana: obtido=46355.0 esperado=46355
+  OK  Painel D17 Português na semana: obtido=np.float64(2.5) esperado=2.5
+  OK  Painel G17 Português no total: obtido=np.float64(3.5) esperado=3.5
+  OK  Painel D18 Raciocínio na semana: obtido=np.float64(1.75) esperado=1.75
+  OK  Painel F17 situação Português (meta 4): obtido='Abaixo da meta' esperado='Abaixo da meta'
+  OK  Painel E18 % da meta Raciocínio (1,75/2): obtido=0.875 esperado=0.875
+  OK  Painel L17 % acerto Português: obtido=0.8 esperado=0.8
+  OK  Painel B9 total de horas: obtido=np.float64(6.083333333333333) esperado=6.083333333333333
+  OK  Painel H17 % das horas Português: obtido=0.5753424657534247 esperado=0.5753424657534247
+  OK  Painel I17 % do peso Português (2/13): obtido=0.15384615384615385 esperado=0.15384615384615385
+  OK  Painel B10 horas na semana: obtido=np.float64(4.25) esperado=4.25
+  OK  Painel B11 meta da semana: obtido=np.float64(21.0) esperado=21
+  OK  Painel B12 questões: obtido=np.float64(72.0) esperado=72
+  OK  Painel B13 % acerto geral: obtido=0.7777777777777778 esperado=0.7777777777777778
+  OK  Painel B8 dias até 10/01/2027: obtido=41.0 esperado=41
+  OK  Registro H10 acertos > questões: obtido='Confira' esperado='Confira'
+  OK  Registro H7 (18/30): obtido=0.6 esperado=0.6
+  OK  Revisões A7 (Questões não gera revisão): obtido='' esperado=''
+  OK  Revisões G6 (23/11 + 7): obtido=46356.0 esperado=46356
+  OK  Revisões F5 marcada Sim: obtido='Feita' esperado='Feita'
+  OK  Revisões I6 marcada Sim: obtido='Feita' esperado='Feita'
+  OK  Revisões F6 (24/11 já passou): obtido='Pendente' esperado='Pendente'
+  OK  Painel B14 revisões pendentes: obtido=2.0 esperado=2
+
+FALHAS: nenhuma

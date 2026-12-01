@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Palco de prévia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<!--
+  Só para gerar as imagens do anúncio: põe as cenas REAIS (em iframe, no tamanho real do OBS)
+  sobre um fundo de jogo fictício, com câmera e chat de exemplo.
+  Uso: palco.html?layout=completo|barra|webcam|chat&formato=horizontal|vertical&(parâmetros das cenas)
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; overflow: hidden; font-family: Archivo, system-ui, sans-serif; }
+  #palco { position: relative; overflow: hidden; }
+  /* jogo fictício */
+  .jogo { position: absolute; inset: 0; background: linear-gradient(180deg, #1b2547 0%, #3b3f78 45%, #b55f7d 72%, #f0a36b 100%); }
+  .jogo .lua { position: absolute; width: 14%; aspect-ratio: 1; border-radius: 50%; right: 18%; top: 10%; background: #ffe9c4; box-shadow: 0 0 80px 20px rgba(255,233,196,.25); }
+  .jogo .m1, .jogo .m2, .jogo .m3 { position: absolute; left: -5%; right: -5%; bottom: 0; }
+  .jogo .m1 { height: 58%; background: #3a2f5e; clip-path: polygon(0 60%, 12% 30%, 22% 52%, 35% 18%, 48% 50%, 60% 26%, 74% 55%, 86% 22%, 100% 48%, 100% 100%, 0 100%); }
+  .jogo .m2 { height: 42%; background: #251d40; clip-path: polygon(0 50%, 10% 62%, 20% 34%, 33% 58%, 45% 30%, 58% 60%, 70% 38%, 82% 64%, 92% 40%, 100% 56%, 100% 100%, 0 100%); }
+  .jogo .m3 { height: 16%; background: #140f26; }
+  .jogo .plat { position: absolute; height: 2.2%; background: #6b5bd2; border-top: 6px solid #9d8cff; border-radius: 4px; }
+  .jogo .heroi { position: absolute; width: 3.2%; aspect-ratio: .8; background: #ffcf4a; border-radius: 6px 6px 3px 3px; box-shadow: inset 0 -10px 0 #e08a2a; }
+  .jogo .heroi::after { content: ''; position: absolute; width: 22%; aspect-ratio: 1; background: #1b1530; border-radius: 50%; right: 18%; top: 26%; }
+  .jogo .moeda { position: absolute; width: 1.4%; aspect-ratio: 1; border-radius: 50%; background: #ffd84a; box-shadow: inset -4px 0 0 #d99a1c; }
+  .aviso { position: absolute; padding: 8px 14px; border-radius: 99px; background: rgba(0,0,0,.6); color: #fff; font-size: 18px; font-weight: 600; z-index: 9; }
+  /* câmera e chat de exemplo (ficam embaixo das molduras) */
+  .camera { position: absolute; overflow: hidden; background: linear-gradient(160deg, #4a4f6a, #23263a); display: grid; place-items: end center; }
+  .camera .pessoa { width: 46%; aspect-ratio: 1.1; position: relative; }
+  .camera .pessoa::before { content: ''; position: absolute; left: 31%; width: 38%; aspect-ratio: 1; top: 0; border-radius: 50%; background: #8c90ad; }
+  .camera .pessoa::after { content: ''; position: absolute; left: 6%; right: 6%; bottom: 0; height: 48%; border-radius: 50% 50% 0 0; background: #8c90ad; }
+  .camera .rot { position: absolute; top: 10%; right: 8%; color: rgba(255,255,255,.6); font-size: 15px; font-weight: 600; }
+  .chatfalso { position: absolute; overflow: hidden; background: rgba(10,10,20,.55); padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; color: #fff; font-size: 19px; line-height: 1.3; }
+  .chatfalso b { font-weight: 700; }
+  iframe { position: absolute; border: 0; background: transparent; }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div class="jogo">
+    <div class="lua"></div><div class="m1"></div><div class="m2"></div><div class="m3"></div>
+    <div class="plat" style="left:30%;width:12%;bottom:30%"></div>
+    <div class="plat" style="left:52%;width:9%;bottom:42%"></div>
+    <div class="plat" style="left:10%;width:10%;bottom:46%"></div>
+    <div class="heroi" style="left:34%;bottom:32.2%"></div>
+    <div class="moeda" style="left:55%;bottom:48%"></div><div class="moeda" style="left:58%;bottom:48%"></div><div class="moeda" style="left:14%;bottom:52%"></div>
+  </div>
+</div>
+<script>
+  var Q = new URLSearchParams(location.search);
+  var layout = Q.get('layout') || 'completo';
+  var formato = Q.get('formato') === 'vertical' ? 'vertical' : 'horizontal';
+  Q.delete('layout');
+  Q.set('formato', formato);
+  var W = formato === 'vertical' ? 1080 : 1920, H = formato === 'vertical' ? 1920 : 1080;
+  var palco = document.getElementById('palco');
+  palco.style.width = W + 'px'; palco.style.height = H + 'px';
+
+  // Posições no quadro do OBS: [cena, x, y, largura, altura]
+  var L = {
+    horizontal: {
+      completo: [['moldura-webcam', 40, 680, 640, 360], ['moldura-chat', 1420, 60, 460, 720], ['barra-redes', 760, 940, 1000, 110]],
+      barra: [['barra-redes', 460, 920, 1000, 110]],
+      webcam: [['moldura-webcam', 1240, 680, 640, 360]],
+      chat: [['moldura-chat', 1420, 180, 460, 720]]
+    },
+    vertical: {
+      completo: [['moldura-webcam', 60, 60, 960, 540], ['barra-redes', 40, 630, 1000, 130], ['moldura-chat', 60, 790, 960, 520]],
+      barra: [['barra-redes', 40, 1500, 1000, 130]],
+      webcam: [['moldura-webcam', 60, 60, 960, 540]],
+      chat: [['moldura-chat', 60, 790, 960, 520]]
+    }
+  };
+  var itens = (L[formato][layout] || L[formato].completo);
+
+  function el(tag, cls, css) { var e = document.createElement(tag); if (cls) e.className = cls; Object.assign(e.style, css || {}); palco.appendChild(e); return e; }
+
+  itens.forEach(function (it) {
+    var nome = it[0], x = it[1], y = it[2], w = it[3], h = it[4];
+    var m = Math.min(w, h) * 0.022, t = Math.max(4, Math.round(Math.min(w, h) * 0.014));
+    if (nome === 'moldura-webcam') {
+      var c = el('div', 'camera', { left: (x + m + t / 2) + 'px', top: (y + m + t / 2) + 'px', width: (w - 2 * m - t) + 'px', height: (h - 2 * m - t) + 'px' });
+      c.innerHTML = '<div class="pessoa"></div><span class="rot">câmera (exemplo)</span>';
+    }
+    if (nome === 'moldura-chat') {
+      var topo = Math.min(w, h) * 0.11;
+      var ch = el('div', 'chatfalso', { left: (x + m + t) + 'px', top: (y + m + t + topo) + 'px', width: (w - 2 * m - 2 * t) + 'px', height: (h - 2 * m - 2 * t - topo) + 'px' });
+      [['#ff8fb8', 'lucas_gg', 'boa noite!'], ['#8fd3ff', 'mari.games', 'bora ranked hoje'], ['#b7ff8f', 'pedrinho77', 'que jogada'],
+       ['#ffd27a', 'ana_bea', 'primeira vez aqui, oi'], ['#c9a6ff', 'k1ngzinho', 'GG'], ['#8fffe0', 'teo.rx', 'qual a sens?'],
+       ['#ff8fb8', 'lucas_gg', 'mais uma'], ['#ffd27a', 'ana_bea', 'seguindo!']].forEach(function (msg) {
+        var p = document.createElement('div');
+        var b = document.createElement('b'); b.style.color = msg[0]; b.textContent = msg[1] + ': ';
+        p.appendChild(b); p.appendChild(document.createTextNode(msg[2]));
+        ch.appendChild(p);
+      });
+    }
+    var f = el('iframe', '', { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+    f.setAttribute('allowtransparency', 'true');
+    f.src = '../' + nome + '.html?' + Q.toString();
+  });
+
+  var av = el('div', 'aviso', formato === 'vertical' ? { right: '40px', bottom: '40px' } : { right: '40px', top: layout === 'completo' ? '800px' : '30px' });
+  if (formato === 'horizontal' && layout === 'chat') { av.style.top = 'auto'; av.style.bottom = '30px'; }
+  av.textContent = 'Exemplo: jogo, câmera e chat fictícios';
+</script>
+</body>
+</html>

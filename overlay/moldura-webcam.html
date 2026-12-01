@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moldura da câmera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="comum/overlay.css">
+</head>
+<body>
+<!-- Sobreposição transparente no meio. No OBS: fonte Navegador, 640x360 (vertical: 960x540),
+     acima da câmera. A moldura ocupa a fonte inteira. Parâmetro extra: etiqueta=0 esconde o nome. -->
+<div class="moldura" id="moldura">
+  <div class="tag" id="tag"><span class="p1 vazio" id="p1">P1</span><i class="ponto"></i><span class="nm" data-ov="nome"></span></div>
+</div>
+<script src="comum/overlay.js"></script>
+<script>
+  OV.moldura(document.getElementById('moldura'));
+  var tag = document.getElementById('tag');
+  if (!OV.nome || OV.par('etiqueta', '1') === '0') tag.classList.add('vazio');
+  else OV.preencher({ nome: OV.nome });
+  if (OV.tema === 'arcade') {
+    document.getElementById('p1').classList.remove('vazio');
+    tag.querySelector('.ponto').classList.add('vazio');
+  }
+</script>
+</body>
+</html>

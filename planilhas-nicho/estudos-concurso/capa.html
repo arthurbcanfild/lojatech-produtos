@@ -1,0 +1,44 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>Capa planilha de estudos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+.capa{position:relative;width:1280px;height:760px;overflow:hidden;box-sizing:border-box;background:#0f3b33;color:#fff;font-family:Archivo,system-ui,sans-serif}
+.texto{position:absolute;left:64px;top:62px;width:700px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:60px;line-height:1;font-weight:800;font-stretch:112%;letter-spacing:-0.02em}
+p{margin:0;font-size:23px;line-height:1.4;color:#cfe3dc;max-width:36ch}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags span{padding:9px 16px;border-radius:999px;border:2px solid rgba(255,255,255,0.35);font-size:18px;font-weight:600}
+.tags span.forte{background:#ffe37a;border-color:#ffe37a;color:#0f3b33}
+.cartao{position:absolute;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,0.35);overflow:hidden}
+.resumo{position:absolute;right:64px;top:62px;width:380px;box-sizing:border-box;padding:24px 28px;border-radius:18px;background:#ffe37a;color:#0f3b33;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,0.35)}
+.resumo .lin{display:flex;justify-content:space-between;align-items:baseline;font-size:19px;font-weight:500}
+.resumo .lin b{font-weight:700}
+.resumo .grande{border-top:2px solid rgba(15,59,51,0.18);border-bottom:2px solid rgba(15,59,51,0.18);padding:10px 0}
+.resumo .grande b{font-size:42px;font-weight:800;font-stretch:112%;letter-spacing:-0.02em}
+.resumo .sem{margin:0;font-size:19px;font-weight:600;color:#0f3b33;max-width:none}
+.tabela{left:64px;top:394px;padding:8px}
+.tabela img{display:block;width:1110px;height:auto}
+</style>
+</head><body>
+<div class="capa">
+  <div class="texto">
+    <h1>Planilha de estudos para concurso</h1>
+    <p>Horas por matéria contra a meta, % de acerto, dias até a prova e gráfico da semana.</p>
+    <div class="tags">
+      <span class="forte">Entrega automática</span>
+      <span>Excel e Google Planilhas</span>
+      <span>Revisões 1, 7 e 30 dias</span>
+    </div>
+  </div>
+  <div class="resumo">
+    <p class="sem">Semana de 23/11 a 29/11</p>
+    <div class="lin grande"><span>Horas estudadas</span><b>18,8 h</b></div>
+    <div class="lin"><span>Meta da semana</span><b>21,0 h</b></div>
+    <div class="lin"><span>% de acerto geral</span><b>73%</b></div>
+    <div class="lin"><span>Revisões pendentes</span><b>7</b></div>
+    <div class="lin"><span>Dias até a prova</span><b>104</b></div>
+  </div>
+  <div class="cartao tabela"><img src="previa/tabela.png" alt="Tabela do Painel com as matérias abaixo da meta em vermelho"></div>
+</div>
+</body></html>

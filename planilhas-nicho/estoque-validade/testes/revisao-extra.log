@@ -1,0 +1,135 @@
+  0%|          | 0/8444 [00:00<?, ?it/s] 13%|#2        | 1092/8444 [00:00<00:00, 10861.79it/s] 26%|##5       | 2179/8444 [00:00<00:03, 1983.18it/s]  32%|###1      | 2701/8444 [00:01<00:03, 1557.74it/s] 36%|###5      | 3031/8444 [00:01<00:03, 1521.90it/s] 39%|###8      | 3286/8444 [00:01<00:03, 1644.33it/s] 42%|####1     | 3541/8444 [00:02<00:03, 1366.02it/s] 44%|####4     | 3738/8444 [00:02<00:03, 1296.67it/s] 46%|####6     | 3905/8444 [00:02<00:03, 1302.96it/s] 48%|####8     | 4093/8444 [00:02<00:03, 1401.13it/s] 56%|#####5    | 4707/8444 [00:02<00:01, 2329.29it/s] 63%|######2   | 5318/8444 [00:02<00:00, 3151.14it/s] 72%|#######1  | 6043/8444 [00:02<00:00, 4113.80it/s] 80%|#######9  | 6718/8444 [00:02<00:00, 4639.50it/s] 91%|#########1| 7699/8444 [00:03<00:00, 5760.17it/s]100%|##########| 8444/8444 [00:03<00:00, 2683.38it/s]
+1752 células, 108s -> C:\Projetos\Teste\negocio-ggmax\planilhas-nicho\estoque-validade\testes\revisao-extra.json
+OK    nenhuma célula com erro: obtido=0 esperado=0
+OK    Estoque!H5 saldo A01: obtido=6.0 esperado=6
+OK    Estoque!J5 valor custo A01: obtido=21.0 esperado=21.0
+OK    Estoque!K5 valor venda A01: obtido=30.0 esperado=30.0
+OK    Estoque!L5 situação A01: obtido='OK' esperado='OK'
+OK    Estoque!H6 saldo A02: obtido=12.0 esperado=12
+OK    Estoque!J6 valor custo A02: obtido=54.0 esperado=54.0
+OK    Estoque!K6 valor venda A02: obtido=72.0 esperado=72.0
+OK    Estoque!L6 situação A02: obtido='OK' esperado='OK'
+OK    Estoque!H7 saldo A03: obtido=-1.0 esperado=-1
+OK    Estoque!J7 valor custo A03: obtido=-5.5 esperado=-5.5
+OK    Estoque!K7 valor venda A03: obtido=-7.0 esperado=-7.0
+OK    Estoque!L7 situação A03: obtido='Repor' esperado='Repor'
+OK    Estoque!H8 saldo A04: obtido=4.0 esperado=4
+OK    Estoque!J8 valor custo A04: obtido=26.0 esperado=26.0
+OK    Estoque!K8 valor venda A04: obtido=32.0 esperado=32.0
+OK    Estoque!L8 situação A04: obtido='Repor' esperado='Repor'
+OK    Estoque!H9 saldo A05: obtido=3.0 esperado=3
+OK    Estoque!J9 valor custo A05: obtido=22.5 esperado=22.5
+OK    Estoque!K9 valor venda A05: obtido=27.0 esperado=27.0
+OK    Estoque!L9 situação A05: obtido='Repor' esperado='Repor'
+OK    Estoque!H19 saldo 101: obtido=12.25 esperado=12.25
+OK    Estoque!J19 valor custo 101: obtido=122.5 esperado=122.5
+OK    Estoque!K19 valor venda 101: obtido=183.75 esperado=183.75
+OK    Estoque!L19 situação 101: obtido='OK' esperado='OK'
+OK    Estoque!H20 saldo Z00: obtido=0.0 esperado=0
+OK    Estoque!J20 valor custo Z00: obtido=0.0 esperado=0
+OK    Estoque!K20 valor venda Z00: obtido=0.0 esperado=0
+OK    Estoque!L20 situação Z00: obtido='Repor' esperado='Repor'
+OK    Estoque!H18 saldo A14: obtido=14.0 esperado=14
+OK    Estoque!J18 valor custo A14: obtido=231.0 esperado=231.0
+OK    Estoque!K18 valor venda A14: obtido=252.0 esperado=252.0
+OK    Estoque!L18 situação A14: obtido='OK' esperado='OK'
+OK    Estoque!M8 lotes vencidos A04: obtido=1 esperado=1
+OK    Movimentações!C14 código não cadastrado: obtido='Código não cadastrado' esperado='Código não cadastrado'
+OK    Validade!A5 código: obtido='A01' esperado='A01'
+OK    Validade!C5 lote: obtido='LX' esperado='LX'
+OK    Validade!E5 entrou: obtido=10.0 esperado=10
+OK    Validade!F5 saiu: obtido=4.0 esperado=4
+OK    Validade!G5 restante: obtido=6.0 esperado=6
+OK    Validade!H5 dias: obtido=0.0 esperado=0
+OK    Validade!I5 situação: obtido='Vence em 30 dias' esperado='Vence em 30 dias'
+OK    Validade!A6 código: obtido='A02' esperado='A02'
+OK    Validade!C6 lote: obtido='LY' esperado='LY'
+OK    Validade!E6 entrou: obtido=12.0 esperado=12
+OK    Validade!F6 saiu: obtido=0.0 esperado=0
+OK    Validade!G6 restante: obtido=12.0 esperado=12
+OK    Validade!H6 dias: obtido=30.0 esperado=30
+OK    Validade!I6 situação: obtido='Vence em 30 dias' esperado='Vence em 30 dias'
+OK    Validade!A7 código: obtido='A03' esperado='A03'
+OK    Validade!C7 lote: obtido='LZ' esperado='LZ'
+OK    Validade!E7 entrou: obtido=8.0 esperado=8
+OK    Validade!F7 saiu: obtido=9.0 esperado=9
+OK    Validade!G7 restante: obtido=-1.0 esperado=-1
+OK    Validade!H7 dias: obtido=31.0 esperado=31
+OK    Validade!I7 situação: obtido='Esgotado' esperado='Esgotado'
+OK    Validade!A8 código: obtido='A04' esperado='A04'
+OK    Validade!C8 lote: obtido='(sem lote)' esperado='(sem lote)'
+OK    Validade!E8 entrou: obtido=6.0 esperado=6
+OK    Validade!F8 saiu: obtido=0.0 esperado=0
+OK    Validade!G8 restante: obtido=6.0 esperado=6
+OK    Validade!H8 dias: obtido=-1.0 esperado=-1
+OK    Validade!I8 situação: obtido='Vencido' esperado='Vencido'
+OK    Validade!A9 código: obtido='A05' esperado='A05'
+OK    Validade!C9 lote: obtido='TX' esperado='TX'
+OK    Validade!E9 entrou: obtido=3.0 esperado=3
+OK    Validade!F9 saiu: obtido=0.0 esperado=0
+OK    Validade!G9 restante: obtido=3.0 esperado=3
+OK    Validade!H9 dias: obtido='data?' esperado='data?'
+OK    Validade!I9 situação: obtido='Confira a data' esperado='Confira a data'
+OK    Validade!A10 código: obtido='X99' esperado='X99'
+OK    Validade!C10 lote: obtido='Q' esperado='Q'
+OK    Validade!E10 entrou: obtido=50.0 esperado=50
+OK    Validade!F10 saiu: obtido=0.0 esperado=0
+OK    Validade!G10 restante: obtido=50.0 esperado=50
+OK    Validade!H10 dias: obtido=5.0 esperado=5
+OK    Validade!I10 situação: obtido='Vence em 30 dias' esperado='Vence em 30 dias'
+OK    Validade!A11 código: obtido=101 esperado=101
+OK    Validade!C11 lote: obtido='N1' esperado='N1'
+OK    Validade!E11 entrou: obtido=12.5 esperado=12.5
+OK    Validade!F11 saiu: obtido=0.25 esperado=0.25
+OK    Validade!G11 restante: obtido=12.25 esperado=12.25
+OK    Validade!H11 dias: obtido=200.0 esperado=200
+OK    Validade!I11 situação: obtido='OK' esperado='OK'
+OK    Validade!A12 vazio (fim da lista): obtido=None esperado=None
+OK    Resumo!B4 produtos: obtido=16 esperado=16
+OK    Resumo!B5 movimentações: obtido=21 esperado=21
+OK    Resumo!B6 itens: obtido=126.25 esperado=126.25
+OK    Resumo!B7 valor custo: obtido=1425.5 esperado=1425.5
+OK    Resumo!B9 repor: obtido=4 esperado=4
+OK    Resumo!B10 vencidos: obtido=1 esperado=1
+OK    Resumo!B11 vencem em 30 dias: obtido=3 esperado=3
+OK    Resumo!A15 repor: obtido='A03' esperado='A03'
+OK    Resumo!E15 falta: obtido=6.0 esperado=6
+OK    Resumo!A16 repor: obtido='A04' esperado='A04'
+OK    Resumo!E16 falta: obtido=1.0 esperado=1
+OK    Resumo!A17 repor: obtido='A05' esperado='A05'
+OK    Resumo!E17 falta: obtido=2.0 esperado=2
+OK    Resumo!A18 repor: obtido='Z00' esperado='Z00'
+OK    Resumo!E18 falta: obtido=0.0 esperado=0
+OK    Resumo!G5 gráfico: obtido='Item 14' esperado='Item 14'
+OK    Resumo!H5 gráfico saldo: obtido=14.0 esperado=14
+OK    Resumo!G6 gráfico: obtido='Item 13' esperado='Item 13'
+OK    Resumo!H6 gráfico saldo: obtido=13.0 esperado=13
+OK    Resumo!G7 gráfico: obtido='Produto código numérico' esperado='Produto código numérico'
+OK    Resumo!H7 gráfico saldo: obtido=12.25 esperado=12.25
+OK    Resumo!G8 gráfico: obtido='Item 12' esperado='Item 12'
+OK    Resumo!H8 gráfico saldo: obtido=12.0 esperado=12
+OK    Resumo!G9 gráfico: obtido='Item 02' esperado='Item 02'
+OK    Resumo!H9 gráfico saldo: obtido=12.0 esperado=12
+OK    Resumo!G10 gráfico: obtido='Item 11' esperado='Item 11'
+OK    Resumo!H10 gráfico saldo: obtido=11.0 esperado=11
+OK    Resumo!G11 gráfico: obtido='Item 10' esperado='Item 10'
+OK    Resumo!H11 gráfico saldo: obtido=10.0 esperado=10
+OK    Resumo!G12 gráfico: obtido='Item 09' esperado='Item 09'
+OK    Resumo!H12 gráfico saldo: obtido=9.0 esperado=9
+OK    Resumo!G13 gráfico: obtido='Item 08' esperado='Item 08'
+OK    Resumo!H13 gráfico saldo: obtido=8.0 esperado=8
+OK    Resumo!G14 gráfico: obtido='Item 07' esperado='Item 07'
+OK    Resumo!H14 gráfico saldo: obtido=7.0 esperado=7
+OK    Resumo!G15 gráfico: obtido='Item 06' esperado='Item 06'
+OK    Resumo!H15 gráfico saldo: obtido=6.0 esperado=6
+OK    Resumo!G16 gráfico: obtido='Item 01' esperado='Item 01'
+OK    Resumo!H16 gráfico saldo: obtido=6.0 esperado=6
+OK    Resumo!G17 gráfico: obtido='Item 04' esperado='Item 04'
+OK    Resumo!H17 gráfico saldo: obtido=4.0 esperado=4
+OK    Resumo!G18 gráfico: obtido='Item 05' esperado='Item 05'
+OK    Resumo!H18 gráfico saldo: obtido=3.0 esperado=3
+OK    Resumo!G19 gráfico: obtido='Sem movimento mínimo zero' esperado='Sem movimento mínimo zero'
+OK    Resumo!H19 gráfico saldo: obtido=0.0 esperado=0
+
+Tudo confere.
+exit=0

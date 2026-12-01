@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obrigado por assistir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="comum/overlay.css">
+</head>
+<body>
+<!-- Tela cheia. No OBS: fonte Navegador, 1920x1080 (ou 1080x1920 no vertical). -->
+<div class="bg" id="bg"></div>
+<div class="quadro" id="quadro">
+  <div class="conteudo fim">
+    <div class="col">
+      <span class="marca sobe" data-some><i class="ponto"></i><span data-ov="nome"></span></span>
+      <h1 class="titulo" style="--t-h:128px;--t-v:104px;--a-h:72px;--a-v:62px"><span>Obrigado</span><span>por assistir</span></h1>
+      <p class="frase sobe" style="--d:.5s" id="frase"></p>
+    </div>
+    <div class="col dir">
+      <ul class="redes cartoes" id="redes"></ul>
+    </div>
+  </div>
+</div>
+<script src="comum/overlay.js"></script>
+<script>
+  OV.decor(document.getElementById('bg'));
+  OV.encaixar(document.getElementById('quadro'));
+  OV.preencher({ nome: OV.nome });
+  document.getElementById('frase').textContent = OV.par('frase', 'Até a próxima live');
+  OV.listaRedes(document.getElementById('redes'), true);
+  if (!OV.redes.length) document.querySelector('.conteudo').classList.add('so-texto');
+</script>
+</body>
+</html>

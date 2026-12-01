@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moldura do chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="comum/overlay.css">
+</head>
+<body>
+<!-- Sobreposição transparente no meio. No OBS: fonte Navegador, 460x720 (vertical: 960x520),
+     acima da fonte do chat. Parâmetro extra: titulo= (texto do topo, padrão "Chat"). -->
+<div class="moldura" id="moldura">
+  <div class="chat-topo"><span class="ic" id="icchat"></span><span id="titulo">Chat</span><span class="sub" data-ov="nome"></span></div>
+</div>
+<script src="comum/overlay.js"></script>
+<script>
+  document.getElementById('icchat').innerHTML = OV.icone('chat');
+  document.getElementById('titulo').textContent = OV.par('titulo', 'Chat');
+  OV.preencher({ nome: OV.nome });
+  OV.moldura(document.getElementById('moldura'));
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barra de redes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="comum/overlay.css">
+</head>
+<body>
+<!-- Sobreposição transparente. No OBS: fonte Navegador, 1000x110 (vertical: 1000x130).
+     A barra ocupa a fonte inteira; mude a largura e a altura para outro tamanho.
+     Parâmetro extra: tempo=6 (segundos em cada rede). -->
+<div class="barra" id="barra">
+  <div class="b-rot" id="rot">Siga</div>
+  <div class="b-slot" id="slot"></div>
+  <div class="b-mini" id="mini"></div>
+  <div class="b-prog"><i id="prog"></i></div>
+</div>
+<script src="comum/overlay.js"></script>
+<script>
+  (function () {
+    var slot = document.getElementById('slot');
+    var mini = document.getElementById('mini');
+    var prog = document.getElementById('prog');
+    var tempo = parseFloat(String(OV.par('tempo', '6')).replace(',', '.'));
+    if (!(tempo >= 2)) tempo = 6;
+    tempo = Math.min(tempo, 60);
+    document.documentElement.style.setProperty('--tempo', tempo + 's');
+
+    var itens = OV.redes.slice();
+    if (!itens.length) {
+      // Sem redes: mostra o nome (ou um aviso para configurar).
+      itens = [{ id: 'chat', nome: OV.nome ? 'Ao vivo' : 'Configure', arroba: OV.nome || 'Adicione suas redes no configurador' }];
+      if (OV.nome) document.getElementById('rot').textContent = 'Live';
+    }
+
+    var els = itens.map(function (r) {
+      var it = OV.el('div', 'b-item');
+      it.appendChild(OV.icEl(r.id));
+      var tx = OV.el('div', 'b-tx');
+      tx.appendChild(OV.el('span', 'b-rede', r.nome));
+      tx.appendChild(OV.el('span', 'b-arroba', r.arroba));
+      it.appendChild(tx);
+      slot.appendChild(it);
+      return it;
+    });
+    var minis = OV.redes.length > 1 ? OV.redes.map(function (r) {
+      var m = OV.icEl(r.id);
+      mini.appendChild(m);
+      return m;
+    }) : [];
+    if (!minis.length) mini.classList.add('vazio');
+
+    var atual = -1;
+    function mostrar(i) {
+      if (atual >= 0 && els.length > 1) {
+        var velho = els[atual];
+        velho.classList.remove('ativo');
+        velho.classList.add('saiu');
+        if (minis[atual]) minis[atual].classList.remove('ativo');
+      }
+      var novo = els[i];
+      novo.classList.remove('saiu');
+      novo.classList.add('ativo');
+      if (minis[i]) minis[i].classList.add('ativo');
+      atual = i;
+      if (els.length > 1) {
+        prog.classList.remove('anda');
+        void prog.offsetWidth;
+        prog.classList.add('anda');
+      }
+    }
+    // A primeira rede já aparece no carregamento; as outras entram a cada "tempo" segundos.
+    mostrar(0);
+    if (els.length > 1) {
+      setInterval(function () { mostrar((atual + 1) % els.length); }, tempo * 1000);
+    } else {
+      prog.parentNode.classList.add('vazio');
+    }
+  })();
+</script>
+</body>
+</html>

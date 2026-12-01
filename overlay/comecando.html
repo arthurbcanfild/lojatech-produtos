@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Começando em breve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="comum/overlay.css">
+</head>
+<body>
+<!-- Tela cheia. No OBS: fonte Navegador, 1920x1080 (ou 1080x1920 no vertical). -->
+<div class="bg" id="bg"></div>
+<div class="quadro" id="quadro">
+  <div class="conteudo">
+    <div class="col">
+      <span class="marca sobe" data-some><i class="ponto"></i><span data-ov="nome"></span></span>
+      <h1 class="titulo" style="--t-h:138px;--t-v:132px;--a-h:84px;--a-v:84px"><span>Começando</span><span>em breve</span></h1>
+      <p class="frase sobe" style="--d:.5s" data-ov="frase"></p>
+    </div>
+    <div class="col dir">
+      <div class="painel sobe" style="--d:.35s">
+        <span class="c-rot" id="rot">A live começa em</span>
+        <span class="c-tempo" id="tempo">--:--</span>
+      </div>
+      <div class="painel sobe carregando" id="carregando" style="--d:.35s">
+        <span class="c-rot">Preparando a live</span>
+        <div class="trilho"><i></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><ul class="redes" id="redes"></ul></div>
+</div>
+<script src="comum/overlay.js"></script>
+<script>
+  OV.decor(document.getElementById('bg'));
+  OV.encaixar(document.getElementById('quadro'));
+  OV.preencher({ nome: OV.nome, frase: OV.par('frase', '') });
+  OV.listaRedes(document.getElementById('redes'));
+  var tempo = document.getElementById('tempo');
+  var temContagem = OV.contagem(function (r, txt) {
+    if (r > 0) { tempo.textContent = txt; return; }
+    document.getElementById('rot').textContent = 'A live vai começar';
+    tempo.textContent = 'Já!';
+    tempo.classList.add('fim');
+  });
+  if (temContagem) document.getElementById('carregando').classList.add('vazio');
+  else tempo.parentNode.classList.add('vazio');
+</script>
+</body>
+</html>

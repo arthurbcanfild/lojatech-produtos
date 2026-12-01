@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia do OBS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+  :root { --bg: #f6f4f0; --sup: #ffffff; --tx: #17161c; --tx2: #5d5a68; --linha: #e3dfd7; --ac: #e0156f; --ac-bg: #ffe6f1; --cod: #f1eee8; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--tx); font: 17px/1.6 Archivo, system-ui, 'Segoe UI', Arial, sans-serif; }
+  .pag { max-width: 820px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 40px; line-height: 1.05; font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; margin: 0 0 10px; }
+  h2 { font-size: 24px; font-weight: 800; font-stretch: 108%; margin: 44px 0 12px; }
+  h3 { font-size: 18px; margin: 24px 0 6px; }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 19px; color: var(--tx2); }
+  a { color: var(--ac); }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; background: var(--ac); color: #fff; text-decoration: none; font-weight: 700; margin-top: 6px; }
+  ol.passos { counter-reset: p; list-style: none; padding: 0; margin: 0; }
+  ol.passos > li { counter-increment: p; position: relative; padding: 14px 16px 14px 60px; background: var(--sup); border: 1px solid var(--linha); border-radius: 12px; margin-bottom: 10px; }
+  ol.passos > li::before { content: counter(p); position: absolute; left: 16px; top: 13px; width: 30px; height: 30px; border-radius: 50%; background: var(--ac); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+  b.ui { font-weight: 700; background: var(--cod); padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
+  .tabela { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: var(--sup); border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; font-size: 16px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--linha); }
+  th { background: var(--cod); font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--tx2); }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  .nota { padding: 14px 16px; border-radius: 12px; background: var(--ac-bg); border: 1px solid #f7c3da; margin: 14px 0; }
+  ul.dicas { padding-left: 20px; margin: 0; }
+  ul.dicas li { margin-bottom: 8px; }
+  .camadas { display: flex; flex-direction: column; gap: 4px; max-width: 360px; margin: 10px 0 14px; }
+  .camadas span { padding: 8px 12px; border-radius: 8px; background: var(--sup); border: 1px solid var(--linha); font-size: 15px; }
+  .camadas span:first-child { border-color: var(--ac); }
+  @media (max-width: 560px) { h1 { font-size: 32px; } ol.passos > li { padding-left: 54px; } }
+</style>
+</head>
+<body>
+<div class="pag">
+  <h1>Como colocar o overlay no OBS</h1>
+  <p class="lead">Cada cena é uma página da internet. No OBS ela entra como <b>fonte de navegador</b>: você cola a URL e pronto. Não precisa baixar programa, Photoshop ou Canva.</p>
+  <a class="btn" href="configurador.html">Abrir o configurador</a>
+
+  <h2>1. Gere as suas URLs</h2>
+  <ol class="passos">
+    <li>Abra o <a href="configurador.html">configurador</a> e preencha nome, tema, formato, cores e as suas redes.</li>
+    <li>Confira a prévia de cada cena.</li>
+    <li>Clique em <b class="ui">Copiar URL</b> na cena que vai adicionar. Anote a largura e a altura que aparecem no cartão.</li>
+  </ol>
+
+  <h2>2. Adicione a cena no OBS</h2>
+  <ol class="passos">
+    <li>No quadro <b class="ui">Fontes</b>, clique no <b class="ui">+</b> e escolha <b class="ui">Navegador</b> (em inglês, <i>Browser</i>). Dê um nome, por exemplo "Começando", e clique em OK.</li>
+    <li>Deixe a opção <b class="ui">Arquivo local</b> desmarcada e cole a URL no campo <b class="ui">URL</b>.</li>
+    <li>Em <b class="ui">Largura</b> e <b class="ui">Altura</b>, use o tamanho da tabela abaixo.</li>
+    <li>Marque <b class="ui">Atualizar navegador quando a cena se tornar ativa</b> para a contagem e as animações recomeçarem toda vez que você abrir a cena.</li>
+    <li>Clique em OK. As telas cheias já ocupam o quadro todo; as molduras e a barra você arrasta para o lugar.</li>
+  </ol>
+
+  <h3>Tamanhos</h3>
+  <div class="tabela">
+  <table>
+    <thead><tr><th>Cena</th><th>Horizontal</th><th>Vertical</th></tr></thead>
+    <tbody>
+      <tr><td>Começando em breve</td><td class="n">1920 x 1080</td><td class="n">1080 x 1920</td></tr>
+      <tr><td>Volto já</td><td class="n">1920 x 1080</td><td class="n">1080 x 1920</td></tr>
+      <tr><td>Obrigado por assistir</td><td class="n">1920 x 1080</td><td class="n">1080 x 1920</td></tr>
+      <tr><td>Barra de redes</td><td class="n">1000 x 110</td><td class="n">1000 x 130</td></tr>
+      <tr><td>Moldura da câmera</td><td class="n">640 x 360</td><td class="n">960 x 540</td></tr>
+      <tr><td>Moldura do chat</td><td class="n">460 x 720</td><td class="n">960 x 520</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:10px">Pode usar outros tamanhos. As telas cheias se ajustam sozinhas; a barra e as molduras ocupam a largura e a altura que você der para a fonte. Para mudar o tamanho, prefira alterar a largura e a altura nas propriedades da fonte em vez de esticar com o mouse, para não deformar.</p>
+
+  <h2>3. Live vertical (TikTok LIVE, Kick em pé)</h2>
+  <p>A versão vertical é para a live em pé transmitida pelo computador (OBS ou outro programa com fonte de navegador). Não funciona em live feita direto pelo app do TikTok ou do Kick no celular.</p>
+  <ol class="passos">
+    <li>No configurador, escolha o formato <b class="ui">Vertical</b> e copie as URLs de novo (elas mudam).</li>
+    <li>No OBS, vá em <b class="ui">Configurações › Vídeo</b> e coloque <b class="ui">1080x1920</b> na <b class="ui">Resolução base (tela)</b> e na <b class="ui">Resolução de saída</b>.</li>
+    <li>Adicione as cenas como no passo 2, com os tamanhos da coluna Vertical.</li>
+  </ol>
+  <div class="nota">
+    <b>TikTok LIVE Studio e outros programas de live:</b> se o programa tiver uma fonte de link ou de navegador, cole a mesma URL e use os mesmos tamanhos. Se não tiver, use o OBS. Para transmitir do OBS para o TikTok, a sua conta precisa ter a chave de transmissão liberada pelo TikTok. A forma de transmitir (conta, servidor, chave) você configura como já faz hoje; o overlay não mexe nisso e nunca pede senha ou chave de transmissão.
+  </div>
+  <p>Quem assiste pelo celular vê os comentários e os botões do app por cima da parte de baixo da tela. Deixe a barra de redes e o chat um pouco mais para cima.</p>
+
+  <h2>4. Ordem das camadas</h2>
+  <p>Na lista de Fontes, o que está mais em cima aparece na frente. Uma cena de jogo fica assim:</p>
+  <div class="camadas">
+    <span>Barra de redes</span>
+    <span>Moldura da câmera</span>
+    <span>Câmera</span>
+    <span>Moldura do chat</span>
+    <span>Chat</span>
+    <span>Captura do jogo</span>
+  </div>
+  <p>Para mudar a ordem, arraste a fonte na lista ou use as setas embaixo dela.</p>
+
+  <h2>5. Encaixar câmera e chat na moldura</h2>
+  <ul class="dicas">
+    <li>Coloque a moldura onde quer e ajuste a câmera para ficar <b>embaixo</b> dela, cobrindo o meio transparente. A borda da moldura pode passar por cima da beirada da câmera.</li>
+    <li>Para <b>cortar</b> a câmera, segure <b class="ui">Alt</b> (no Mac, <b class="ui">Option</b>) e arraste a borda da fonte. Também dá em clique direito › <b class="ui">Transformar › Editar transformação</b>, nos campos de corte.</li>
+    <li>A moldura do chat não traz o chat: ela enfeita o espaço. Coloque embaixo dela o chat que você já usa (por exemplo, o chat em janela da sua plataforma adicionado como outra fonte de navegador).</li>
+  </ul>
+
+  <h2>Dicas</h2>
+  <ul class="dicas">
+    <li>Crie uma cena do OBS para cada momento: "Começando", "Jogo", "Pausa" e "Encerrando". Assim você troca com um clique.</li>
+    <li>A contagem do "Começando" recomeça quando a fonte recarrega. Se preferir que ela termine sempre no mesmo horário, use o campo <b>hora</b> no configurador.</li>
+    <li>Os overlays não têm som.</li>
+    <li>Quer trocar cor, tema ou rede depois? Volte ao configurador, copie a nova URL e cole por cima da antiga nas propriedades da fonte (clique duplo na fonte).</li>
+    <li>Marcar <b class="ui">Desligar a fonte quando não estiver visível</b> economiza processamento nas cenas que você não está usando.</li>
+    <li>As fontes de letra vêm da internet (Google Fonts). Sem internet, o OBS usa uma letra parecida do sistema.</li>
+  </ul>
+
+  <h2>Deu problema?</h2>
+  <ul class="dicas">
+    <li><b>Ficou em branco:</b> confira se a URL foi colada inteira e se <b>Arquivo local</b> está desmarcado.</li>
+    <li><b>Ficou cortado ou pequeno:</b> confira a largura e a altura da fonte na tabela acima. Clique direito › <b class="ui">Transformar › Redefinir transformação</b> volta ao tamanho original.</li>
+    <li><b>Mudou algo e não apareceu:</b> nas propriedades da fonte, clique em <b class="ui">Atualizar cache da página atual</b>.</li>
+    <li>Ainda com dúvida? Chame no chat do pedido.</li>
+  </ul>
+</div>
+</body>
+</html>

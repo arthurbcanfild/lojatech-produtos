@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurador do Overlay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+  :root {
+    --bg: #0e0d14; --sup: #17161f; --sup2: #201e2b; --linha: #2c2a3a;
+    --tx: #f3f2f7; --tx2: #a9a6b8; --ac: #ff2e88; --ok: #3ddc97;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--tx); font: 16px/1.45 Archivo, system-ui, 'Segoe UI', Arial, sans-serif; }
+  a { color: #ff7ab5; }
+  .topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 28px; border-bottom: 1px solid var(--linha); }
+  .topo h1 { margin: 0; font-size: 26px; font-weight: 800; font-stretch: 112%; letter-spacing: -.01em; }
+  .topo p { margin: 2px 0 0; color: var(--tx2); font-size: 15px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--linha); background: var(--sup2); color: var(--tx); font: 600 15px Archivo, system-ui, sans-serif; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .btn:hover { border-color: #4a4760; }
+  .btn.pri { background: var(--ac); border-color: var(--ac); color: #fff; }
+  .btn.ok { background: var(--ok); border-color: var(--ok); color: #08140e; }
+  .grade { display: grid; grid-template-columns: 380px 1fr; gap: 0; min-height: calc(100vh - 80px); }
+  form { padding: 22px 24px 40px; border-right: 1px solid var(--linha); background: var(--sup); }
+  fieldset { border: 0; margin: 0 0 24px; padding: 0; }
+  legend { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--tx2); margin-bottom: 10px; padding: 0; }
+  label.campo { display: block; margin-bottom: 12px; }
+  label.campo > span { display: block; font-size: 14px; color: var(--tx2); margin-bottom: 5px; }
+  input[type=text], input[type=number], input[type=time], select {
+    width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--linha); background: var(--bg); color: var(--tx);
+    font: 15px Archivo, system-ui, sans-serif;
+  }
+  input:focus, select:focus { outline: 2px solid var(--ac); outline-offset: 1px; }
+  .opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .opcoes.dois { grid-template-columns: 1fr 1fr; }
+  .opcoes input { position: absolute; opacity: 0; pointer-events: none; }
+  .opcoes label { display: block; padding: 10px 8px; border-radius: 10px; border: 1px solid var(--linha); background: var(--bg); text-align: center; cursor: pointer; font-weight: 600; font-size: 15px; }
+  .opcoes label small { display: block; font-weight: 400; font-size: 12px; color: var(--tx2); margin-top: 2px; }
+  .opcoes input:checked + label { border-color: var(--ac); box-shadow: inset 0 0 0 1px var(--ac); background: rgba(255,46,136,.08); }
+  .opcoes input:focus-visible + label { outline: 2px solid var(--ac); }
+  .cor { display: flex; gap: 8px; align-items: center; }
+  .cor input[type=color] { width: 46px; height: 42px; padding: 2px; border-radius: 9px; border: 1px solid var(--linha); background: var(--bg); cursor: pointer; flex: none; }
+  .cor input[type=text] { flex: 1; }
+  .check { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--tx2); margin: -4px 0 12px; cursor: pointer; }
+  .rede { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .rede svg { width: 22px; height: 22px; justify-self: center; color: var(--tx2); }
+  .dica { font-size: 13px; color: var(--tx2); margin: 4px 0 0; }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  main { padding: 22px 28px 60px; min-width: 0; }
+  .aviso { padding: 12px 14px; border-radius: 10px; background: #2a2236; border: 1px solid #45365a; color: #e9dcff; font-size: 14px; margin-bottom: 18px; }
+  .aviso.vazio { display: none; }
+  .cenas { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
+  .cena { background: var(--sup); border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .prev { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+  .f-vertical .prev { aspect-ratio: 4 / 5; }
+  .prev.palco { background: linear-gradient(180deg, #1b2547 0%, #3b3f78 50%, #b55f7d 80%, #f0a36b 100%); }
+  .prev.palco::before { content: ''; position: absolute; left: -5%; right: -5%; bottom: 0; height: 45%; background: #2a2148; clip-path: polygon(0 50%, 12% 25%, 25% 55%, 40% 20%, 55% 52%, 70% 28%, 85% 58%, 100% 30%, 100% 100%, 0 100%); }
+  .prev .exemplo { position: absolute; right: 8px; top: 8px; z-index: 2; font-size: 11px; padding: 3px 8px; border-radius: 99px; background: rgba(0,0,0,.55); color: #fff; }
+  .prev iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: transparent; pointer-events: none; }
+  .info { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .info h2 { margin: 0; font-size: 18px; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .info h2 small { font-size: 13px; font-weight: 600; color: var(--tx2); white-space: nowrap; }
+  .info p { margin: 0; font-size: 14px; color: var(--tx2); }
+  .url { width: 100%; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--linha); background: var(--bg); color: #d8d5e6; font: 12.5px ui-monospace, Consolas, monospace; resize: none; height: 58px; }
+  .linha-btn { display: flex; gap: 8px; }
+  .linha-btn .btn { flex: 1; justify-content: center; }
+  .rodape { margin-top: 26px; color: var(--tx2); font-size: 14px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); opacity: 0; background: var(--ok); color: #08140e; padding: 10px 18px; border-radius: 10px; font-weight: 700; transition: .25s; pointer-events: none; z-index: 10; }
+  .toast.on { opacity: 1; transform: translateX(-50%); }
+
+  @media (max-width: 860px) {
+    .grade { grid-template-columns: 1fr; }
+    form { border-right: 0; border-bottom: 1px solid var(--linha); padding: 18px 16px 24px; }
+    main { padding: 18px 16px 40px; }
+    .topo { padding: 18px 16px; }
+    .cenas { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div>
+    <h1>Configurador do overlay</h1>
+    <p>Preencha, confira a prévia e copie a URL de cada cena para o OBS.</p>
+  </div>
+  <a class="btn" id="linkGuia" href="guia-obs.html" target="_blank" rel="noopener">Guia do OBS</a>
+</header>
+
+<div class="grade" id="grade">
+  <form id="form" autocomplete="off" onsubmit="return false">
+    <fieldset>
+      <legend>Canal</legend>
+      <label class="campo"><span>Seu nome (aparece nas telas)</span><input type="text" name="nome" maxlength="40" placeholder="Ex.: Nina Lumen"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tema</legend>
+      <div class="opcoes">
+        <input type="radio" name="tema" id="t-neon" value="neon" checked><label for="t-neon">Neon<small>escuro, brilho</small></label>
+        <input type="radio" name="tema" id="t-arcade" value="arcade"><label for="t-arcade">Arcade<small>pixel, retrô</small></label>
+        <input type="radio" name="tema" id="t-minimal" value="minimal"><label for="t-minimal">Minimal<small>claro, limpo</small></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Formato da live</legend>
+      <div class="opcoes dois">
+        <input type="radio" name="formato" id="f-h" value="horizontal" checked><label for="f-h">Horizontal<small>1920x1080 · Twitch, YouTube, Kick</small></label>
+        <input type="radio" name="formato" id="f-v" value="vertical"><label for="f-v">Vertical<small>1080x1920 · TikTok LIVE, Kick em pé</small></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Cores</legend>
+      <label class="campo"><span>Cor principal</span>
+        <div class="cor"><input type="color" id="cor-pick" value="#ff2e88" aria-label="Escolher cor principal"><input type="text" name="cor" value="#ff2e88" maxlength="7"></div>
+      </label>
+      <label class="check"><input type="checkbox" id="usaCor2"> Escolher a segunda cor (sem marcar, usa a do tema)</label>
+      <label class="campo" id="campoCor2" hidden><span>Segunda cor</span>
+        <div class="cor"><input type="color" id="cor2-pick" value="#7b5cff" aria-label="Escolher segunda cor"><input type="text" name="cor2" value="#7b5cff" maxlength="7"></div>
+      </label>
+    </fieldset>
+
+    <fieldset id="redes">
+      <legend>Redes (deixe em branco as que não usa)</legend>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tela "Começando"</legend>
+      <div class="duas">
+        <label class="campo"><span>Contagem (minutos)</span><input type="number" name="minutos" min="0" max="600" step="1" placeholder="Ex.: 5"></label>
+        <label class="campo"><span>ou até a hora</span><input type="time" name="hora"></label>
+      </div>
+      <label class="campo"><span>Frase (opcional)</span><input type="text" name="frase" maxlength="60" placeholder="Ex.: Hoje: ranked até o diamante"></label>
+      <p class="dica">A contagem recomeça quando a fonte é recarregada. Com a hora, ela sempre conta até o mesmo horário.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tela "Volto já"</legend>
+      <label class="campo"><span>Contagem (minutos, opcional)</span><input type="number" name="pausa" min="0" max="600" step="1" placeholder="Ex.: 3"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Barra e chat</legend>
+      <div class="duas">
+        <label class="campo"><span>Tempo em cada rede</span>
+          <select name="tempo"><option value="4">4 s</option><option value="6" selected>6 s</option><option value="8">8 s</option><option value="10">10 s</option><option value="15">15 s</option><option value="30">30 s</option></select>
+        </label>
+        <label class="campo"><span>Título do chat</span><input type="text" name="titulo" maxlength="20" placeholder="Chat"></label>
+      </div>
+    </fieldset>
+
+    <div class="acoes">
+      <button type="button" class="btn pri" id="copiarTudo">Copiar todas as URLs</button>
+      <button type="button" class="btn" id="limpar">Limpar</button>
+    </div>
+  </form>
+
+  <main>
+    <div class="aviso vazio" id="avisoArquivo">
+      Você abriu esta página pelo arquivo do computador. As URLs apontam para a pasta deste PC e funcionam no OBS deste computador.
+      Se mover a pasta, copie as URLs de novo.
+    </div>
+    <div class="cenas" id="cenas"></div>
+    <p class="rodape">No OBS: Fontes › + › Navegador › cole a URL › use a largura e a altura indicadas em cada cena. Passo a passo no <a href="guia-obs.html" target="_blank" rel="noopener">Guia do OBS</a>.</p>
+  </main>
+</div>
+<div class="toast" id="toast">Copiado</div>
+
+<script>
+(function () {
+  'use strict';
+  var REDES = [
+    ['twitch', 'Twitch', 'seu canal'], ['kick', 'Kick', 'seu canal'], ['youtube', 'YouTube', '@seucanal'],
+    ['tiktok', 'TikTok', '@seuusuario'], ['insta', 'Instagram', '@seuusuario'], ['x', 'X', '@seuusuario'],
+    ['discord', 'Discord', 'convite ou nome do servidor']
+  ];
+  var ICONES = {
+    twitch: '<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M10 8.5v4M15 8.5v4"/>',
+    kick: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9.5 7v10M9.5 12l5-5M9.5 12l5 5"/>',
+    youtube: '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor"/>',
+    tiktok: '<circle cx="8" cy="17" r="3"/><path d="M11 17V4c1 2.6 3.4 4.2 6.5 4.2"/>',
+    insta: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>',
+    x: '<path d="M5 4.5l14 15M19 4.5l-14 15"/>',
+    discord: '<path d="M7.5 7h9A4.5 4.5 0 0 1 21 11.5v3a2.5 2.5 0 0 1-4.6 1.4L15 14H9l-1.4 1.9A2.5 2.5 0 0 1 3 14.5v-3A4.5 4.5 0 0 1 7.5 7z"/><circle cx="9" cy="10.8" r="1"/><circle cx="15" cy="10.8" r="1"/>'
+  };
+  var COR2 = { neon: '#7b5cff', arcade: '#ffd23f', minimal: '#2b2a33' };
+
+  // [arquivo, nome, descrição, tela cheia?, tamanho horizontal, tamanho vertical]
+  var CENAS = [
+    ['comecando', 'Começando em breve', 'Tela cheia, com contagem se você preencher.', true, [1920, 1080], [1080, 1920]],
+    ['pausa', 'Volto já', 'Tela cheia para as pausas.', true, [1920, 1080], [1080, 1920]],
+    ['encerrando', 'Obrigado por assistir', 'Tela cheia do fim, com as suas redes.', true, [1920, 1080], [1080, 1920]],
+    ['barra-redes', 'Barra de redes', 'Transparente. Mostra uma rede de cada vez.', false, [1000, 110], [1000, 130]],
+    ['moldura-webcam', 'Moldura da câmera', 'Transparente no meio. Fica acima da câmera.', false, [640, 360], [960, 540]],
+    ['moldura-chat', 'Moldura do chat', 'Transparente no meio. Fica acima do chat.', false, [460, 720], [960, 520]]
+  ];
+
+  var form = document.getElementById('form');
+  var $ = function (n) { return form.elements[n]; };
+
+  // Campos das redes
+  var fsRedes = document.getElementById('redes');
+  REDES.forEach(function (r) {
+    var l = document.createElement('label');
+    l.className = 'rede';
+    l.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONES[r[0]] + '</svg>';
+    var i = document.createElement('input');
+    i.type = 'text'; i.name = r[0]; i.maxLength = 60; i.placeholder = r[1] + ': ' + r[2];
+    i.setAttribute('aria-label', r[1]);
+    l.appendChild(i);
+    fsRedes.appendChild(l);
+  });
+
+  function hex(v) {
+    v = String(v || '').trim().replace(/^#/, '');
+    if (/^[0-9a-f]{3}$/i.test(v)) v = v.split('').map(function (c) { return c + c; }).join('');
+    return /^[0-9a-f]{6}$/i.test(v) ? '#' + v.toLowerCase() : null;
+  }
+  function radio(n) { var e = form.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ''; }
+  // Compara os valores um a um (o valor pode vir da URL; não entra em seletor CSS).
+  function setRadio(n, v) {
+    form.querySelectorAll('input[type=radio]').forEach(function (e) { if (e.name === n && e.value === String(v)) e.checked = true; });
+  }
+
+  var usaCor2 = document.getElementById('usaCor2');
+  var campoCor2 = document.getElementById('campoCor2');
+
+  function ler() {
+    var d = {
+      nome: $('nome').value.trim(), tema: radio('tema') || 'neon', formato: radio('formato') || 'horizontal',
+      cor: hex($('cor').value) || '#ff2e88', cor2: usaCor2.checked ? (hex($('cor2').value) || '') : '',
+      minutos: $('minutos').value.trim(), hora: $('hora').value, frase: $('frase').value.trim(),
+      pausa: $('pausa').value.trim(), tempo: $('tempo').value, titulo: $('titulo').value.trim()
+    };
+    REDES.forEach(function (r) { d[r[0]] = $(r[0]).value.trim(); });
+    return d;
+  }
+  function escrever(d) {
+    $('nome').value = d.nome || '';
+    setRadio('tema', d.tema || 'neon');
+    setRadio('formato', d.formato || 'horizontal');
+    $('cor').value = hex(d.cor) || '#ff2e88';
+    document.getElementById('cor-pick').value = hex(d.cor) || '#ff2e88';
+    usaCor2.checked = !!hex(d.cor2);
+    var c2 = hex(d.cor2) || COR2[d.tema || 'neon'] || '#7b5cff';
+    $('cor2').value = c2; document.getElementById('cor2-pick').value = c2;
+    campoCor2.hidden = !usaCor2.checked;
+    ['minutos', 'hora', 'frase', 'pausa', 'titulo'].forEach(function (k) { $(k).value = d[k] || ''; });
+    $('tempo').value = d.tempo || '6';
+    REDES.forEach(function (r) { $(r[0]).value = d[r[0]] || ''; });
+  }
+
+  // Endereço das cenas: mesma pasta desta página (arquivo ou site).
+  function base() {
+    var u = location.href.split('#')[0].split('?')[0];
+    var dir = u.slice(0, u.lastIndexOf('/') + 1);
+    var ext = (/\.html?$/i.test(u) || /\/$/.test(u)) ? '.html' : '';
+    return { dir: dir, ext: ext };
+  }
+
+  function urlCena(c, d) {
+    var p = new URLSearchParams();
+    if (d.nome) p.set('nome', d.nome);
+    p.set('tema', d.tema);
+    p.set('cor', d.cor);
+    if (d.cor2) p.set('cor2', d.cor2);
+    p.set('formato', d.formato);
+    var id = c[0];
+    if (id === 'comecando' || id === 'pausa' || id === 'encerrando' || id === 'barra-redes') {
+      REDES.forEach(function (r) { if (d[r[0]]) p.set(r[0], d[r[0]]); });
+    }
+    if (id === 'comecando') {
+      if (d.hora) p.set('hora', d.hora);
+      else if (parseFloat(d.minutos) > 0) p.set('minutos', d.minutos);
+      if (d.frase) p.set('frase', d.frase);
+    }
+    if (id === 'pausa' && parseFloat(d.pausa) > 0) p.set('minutos', d.pausa);
+    if (id === 'barra-redes' && d.tempo && d.tempo !== '6') p.set('tempo', d.tempo);
+    if (id === 'moldura-chat' && d.titulo) p.set('titulo', d.titulo);
+    var b = base();
+    return b.dir + id + b.ext + '?' + p.toString().replace(/\+/g, '%20');
+  }
+
+  // Cartões das cenas
+  var cenasEl = document.getElementById('cenas');
+  var cartoes = CENAS.map(function (c) {
+    var art = document.createElement('article');
+    art.className = 'cena';
+    art.innerHTML =
+      '<div class="prev' + (c[3] ? '' : ' palco') + '">' + (c[3] ? '' : '<span class="exemplo">fundo de exemplo</span>') + '<iframe title="Prévia: ' + c[1] + '"></iframe></div>' +
+      '<div class="info"><h2><span>' + c[1] + '</span><small class="tam"></small></h2><p>' + c[2] + '</p>' +
+      '<textarea class="url" readonly aria-label="URL da cena ' + c[1] + '"></textarea>' +
+      '<div class="linha-btn"><button type="button" class="btn pri copiar">Copiar URL</button><a class="btn abrir" target="_blank" rel="noopener">Abrir</a></div></div>';
+    cenasEl.appendChild(art);
+    return {
+      c: c, art: art, prev: art.querySelector('.prev'), frame: art.querySelector('iframe'),
+      tam: art.querySelector('.tam'), url: art.querySelector('.url'), abrir: art.querySelector('.abrir'),
+      copiar: art.querySelector('.copiar')
+    };
+  });
+
+  function tamanho(k, d) { return d.formato === 'vertical' ? k.c[5] : k.c[4]; }
+
+  function ajustar(k, d) {
+    var t = tamanho(k, d), W = t[0], H = t[1];
+    var bw = k.prev.clientWidth, bh = k.prev.clientHeight;
+    if (!bw || !bh) return;
+    var folga = k.c[3] ? 1 : 0.86;
+    var s = Math.min(bw * folga / W, bh * folga / H);
+    k.frame.style.width = W + 'px';
+    k.frame.style.height = H + 'px';
+    var x = (bw - W * s) / 2, y = (bh - H * s) / 2;
+    if (!k.c[3] && k.c[0] === 'barra-redes') y = bh - H * s - bh * 0.1;
+    k.frame.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+  }
+
+  var atual = null;
+  function atualizar() {
+    var d = ler();
+    atual = d;
+    document.documentElement.classList.toggle('f-vertical', d.formato === 'vertical');
+    cartoes.forEach(function (k) {
+      var u = urlCena(k.c, d);
+      var t = tamanho(k, d);
+      k.tam.textContent = 'Largura ' + t[0] + ' · Altura ' + t[1];
+      k.url.value = u;
+      k.abrir.href = u;
+      ajustar(k, d);
+      if (k.frame.getAttribute('src') !== u) k.frame.setAttribute('src', u);
+    });
+    try { localStorage.setItem('overlay-config-v1', JSON.stringify(d)); } catch (e) {}
+  }
+
+  var espera;
+  function agendar() { clearTimeout(espera); espera = setTimeout(atualizar, 350); }
+  form.addEventListener('input', agendar);
+  form.addEventListener('change', agendar);
+  window.addEventListener('resize', function () { if (atual) cartoes.forEach(function (k) { ajustar(k, atual); }); });
+
+  // Cores: o seletor e o texto andam juntos.
+  [['cor-pick', 'cor'], ['cor2-pick', 'cor2']].forEach(function (par) {
+    var pick = document.getElementById(par[0]), txt = $(par[1]);
+    pick.addEventListener('input', function () { txt.value = pick.value; });
+    txt.addEventListener('input', function () { var h = hex(txt.value); if (h) pick.value = h; });
+  });
+  usaCor2.addEventListener('change', function () { campoCor2.hidden = !usaCor2.checked; });
+  form.querySelectorAll('input[name="tema"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      if (!usaCor2.checked) { var c = COR2[radio('tema')]; $('cor2').value = c; document.getElementById('cor2-pick').value = c; }
+    });
+  });
+
+  // Copiar
+  var toast = document.getElementById('toast'), tt;
+  function avisar(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 1600); }
+  function copiar(texto) {
+    function reserva() {
+      var a = document.createElement('textarea');
+      a.value = texto; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0';
+      document.body.appendChild(a); a.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      a.remove();
+      avisar(ok ? 'Copiado' : 'Selecione o texto e copie com Ctrl+C');
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(texto).then(function () { avisar('Copiado'); }, reserva);
+    } else reserva();
+  }
+  cartoes.forEach(function (k) {
+    k.copiar.addEventListener('click', function () { copiar(k.url.value); });
+    k.url.addEventListener('focus', function () { k.url.select(); });
+  });
+  document.getElementById('copiarTudo').addEventListener('click', function () {
+    var d = ler();
+    var txt = cartoes.map(function (k) {
+      var t = tamanho(k, d);
+      return k.c[1] + ' (largura ' + t[0] + ', altura ' + t[1] + ')\n' + urlCena(k.c, d);
+    }).join('\n\n');
+    copiar(txt);
+  });
+  document.getElementById('limpar').addEventListener('click', function () {
+    escrever({});
+    try { localStorage.removeItem('overlay-config-v1'); } catch (e) {}
+    atualizar();
+  });
+
+  // Valores iniciais: parâmetros da URL desta página > última configuração salva neste navegador > padrão.
+  var ini = {};
+  try { ini = JSON.parse(localStorage.getItem('overlay-config-v1') || '{}') || {}; } catch (e) { ini = {}; }
+  var q = new URLSearchParams(location.search);
+  if (Array.from(q.keys()).length) {
+    ini = {};
+    q.forEach(function (v, k) { ini[k] = v; });
+  }
+  escrever(ini);
+  if (location.protocol === 'file:') document.getElementById('avisoArquivo').classList.remove('vazio');
+  atualizar();
+})();
+</script>
+</body>
+</html>

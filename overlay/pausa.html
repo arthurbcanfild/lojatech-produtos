@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volto já</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="comum/overlay.css">
+</head>
+<body>
+<!-- Tela cheia. No OBS: fonte Navegador, 1920x1080 (ou 1080x1920 no vertical). -->
+<div class="bg" id="bg"></div>
+<div class="quadro" id="quadro">
+  <div class="conteudo">
+    <div class="col">
+      <span class="marca sobe" data-some><i class="ponto"></i><span data-ov="nome"></span></span>
+      <h1 class="titulo" style="--t-h:190px;--t-v:170px;--a-h:92px;--a-v:88px"><span>Volto já</span></h1>
+      <p class="frase sobe" style="--d:.5s" id="frase"></p>
+      <div class="contagem sobe vazio" id="contagem" style="--d:.6s">
+        <span class="c-rot" id="rot">Volto em</span>
+        <span class="c-tempo" id="tempo">--:--</span>
+      </div>
+    </div>
+    <div class="col dir">
+      <div class="anel sobe" style="--d:.25s"><span class="ic" id="icpausa"></span></div>
+    </div>
+  </div>
+  <div class="rodape"><ul class="redes" id="redes"></ul></div>
+</div>
+<script src="comum/overlay.js"></script>
+<script>
+  OV.decor(document.getElementById('bg'));
+  OV.encaixar(document.getElementById('quadro'));
+  OV.preencher({ nome: OV.nome });
+  document.getElementById('frase').textContent = OV.par('frase', 'Pausa rápida');
+  document.getElementById('icpausa').innerHTML = OV.icone('pausa');
+  OV.listaRedes(document.getElementById('redes'));
+  var tempo = document.getElementById('tempo');
+  var tem = OV.contagem(function (r, txt) {
+    if (r > 0) { tempo.textContent = txt; return; }
+    document.getElementById('rot').textContent = 'Voltando';
+    tempo.textContent = 'Agora';
+    tempo.classList.add('fim');
+  });
+  if (tem) document.getElementById('contagem').classList.remove('vazio');
+</script>
+</body>
+</html>

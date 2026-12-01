@@ -1,0 +1,125 @@
+C:\Projetos\Teste\negocio-ggmax\planilhas-nicho\estoque-validade\saida\Controle-de-Estoque-com-Validade.xlsx
+C:\Projetos\Teste\negocio-ggmax\planilhas-nicho\estoque-validade\testes\estoque-demo.xlsx
+  0%|          | 0/8604 [00:00<?, ?it/s] 11%|#1        | 965/8604 [00:00<00:00, 9574.63it/s] 22%|##2       | 1923/8604 [00:01<00:04, 1379.90it/s] 28%|##7       | 2368/8604 [00:01<00:04, 1341.34it/s] 31%|###       | 2667/8604 [00:02<00:06, 890.10it/s]  33%|###3      | 2864/8604 [00:02<00:07, 787.62it/s] 35%|###4      | 3008/8604 [00:02<00:07, 759.80it/s] 36%|###6      | 3125/8604 [00:03<00:07, 761.74it/s] 38%|###7      | 3229/8604 [00:03<00:06, 785.68it/s] 39%|###9      | 3398/8604 [00:03<00:05, 916.40it/s] 41%|####      | 3520/8604 [00:03<00:07, 670.43it/s] 42%|####2     | 3615/8604 [00:03<00:08, 571.79it/s] 43%|####2     | 3692/8604 [00:04<00:09, 543.99it/s] 44%|####3     | 3759/8604 [00:04<00:09, 498.50it/s] 44%|####4     | 3817/8604 [00:04<00:09, 507.12it/s] 45%|####5     | 3879/8604 [00:04<00:08, 526.48it/s] 46%|####5     | 3938/8604 [00:04<00:08, 531.00it/s] 47%|####6     | 4013/8604 [00:04<00:07, 579.96it/s] 48%|####7     | 4107/8604 [00:04<00:06, 668.18it/s] 49%|####9     | 4233/8604 [00:04<00:05, 821.30it/s] 52%|#####2    | 4487/8604 [00:05<00:03, 1285.53it/s] 56%|#####6    | 4857/8604 [00:05<00:01, 1953.37it/s] 65%|######5   | 5599/8604 [00:05<00:00, 3497.49it/s] 69%|######9   | 5964/8604 [00:05<00:00, 3195.15it/s] 74%|#######4  | 6397/8604 [00:05<00:00, 3442.31it/s] 80%|#######9  | 6842/8604 [00:05<00:00, 3634.20it/s] 87%|########6 | 7478/8604 [00:05<00:00, 4381.91it/s] 92%|#########2| 7936/8604 [00:05<00:00, 4427.24it/s] 99%|#########9| 8542/8604 [00:05<00:00, 4884.49it/s]100%|##########| 8604/8604 [00:05<00:00, 1460.74it/s]
+1145 células, 119s -> C:\Projetos\Teste\negocio-ggmax\planilhas-nicho\estoque-validade\testes\entrega.json
+  0%|          | 0/8485 [00:00<?, ?it/s] 12%|#1        | 1004/8485 [00:00<00:00, 9631.96it/s] 23%|##3       | 1968/8485 [00:00<00:02, 2190.17it/s] 29%|##8       | 2448/8485 [00:01<00:03, 1990.42it/s] 33%|###2      | 2783/8485 [00:01<00:03, 1620.47it/s] 36%|###5      | 3025/8485 [00:01<00:03, 1541.35it/s] 39%|###8      | 3277/8485 [00:01<00:03, 1682.50it/s] 41%|####1     | 3495/8485 [00:01<00:03, 1490.05it/s] 43%|####3     | 3676/8485 [00:02<00:03, 1314.24it/s] 45%|####5     | 3828/8485 [00:02<00:03, 1263.20it/s] 47%|####6     | 3972/8485 [00:02<00:03, 1294.56it/s] 49%|####9     | 4176/8485 [00:02<00:02, 1451.97it/s] 54%|#####3    | 4571/8485 [00:02<00:01, 2028.75it/s] 64%|######3   | 5393/8485 [00:02<00:00, 3562.44it/s] 72%|#######2  | 6147/8485 [00:02<00:00, 4601.88it/s] 80%|#######9  | 6759/8485 [00:02<00:00, 4910.81it/s] 91%|#########1| 7740/8485 [00:02<00:00, 5926.79it/s]100%|##########| 8485/8485 [00:03<00:00, 2748.48it/s]
+1607 células, 112s -> C:\Projetos\Teste\negocio-ggmax\planilhas-nicho\estoque-validade\testes\demo.json
+
+== Planilha de entrega (só a linha de exemplo) ==
+OK    entrega: nenhuma célula com erro: obtido=0 esperado=0
+OK    Estoque!H5 saldo do exemplo: obtido=24.0 esperado=24
+OK    Estoque!J5 valor a custo do exemplo: obtido=117.35999999999999 esperado=117.36
+OK    Estoque!L5 situação do exemplo: obtido='OK' esperado='OK'
+OK    Validade!A6 vazio (só 1 lote): obtido=None esperado=None
+OK    Resumo!B4 produtos cadastrados: obtido=1 esperado=1
+OK    Resumo!B5 movimentações: obtido=1 esperado=1
+OK    Estoque!A6 vazio: obtido=None esperado=None
+
+== Cópia de teste (8 produtos, 21 movimentações) ==
+OK    demo: nenhuma célula com erro: obtido=0 esperado=0
+OK    Estoque!H5 saldo P001: obtido=34.0 esperado=34.0
+OK    Estoque!J5 valor a custo P001: obtido=166.26 esperado=166.26
+OK    Estoque!L5 situação P001: obtido='OK' esperado='OK'
+OK    Estoque!H6 saldo P002: obtido=12.0 esperado=12.0
+OK    Estoque!J6 valor a custo P002: obtido=86.4 esperado=86.4
+OK    Estoque!L6 situação P002: obtido='OK' esperado='OK'
+OK    Estoque!H7 saldo P003: obtido=8.0 esperado=8.0
+OK    Estoque!J7 valor a custo P003: obtido=17.2 esperado=17.2
+OK    Estoque!L7 situação P003: obtido='Repor' esperado='Repor'
+OK    Estoque!H8 saldo P004: obtido=42.0 esperado=42.0
+OK    Estoque!J8 valor a custo P004: obtido=117.6 esperado=117.6
+OK    Estoque!L8 situação P004: obtido='OK' esperado='OK'
+OK    Estoque!H9 saldo P005: obtido=1.4 esperado=1.4
+OK    Estoque!J9 valor a custo P005: obtido=46.059999999999995 esperado=46.059999999999995
+OK    Estoque!L9 situação P005: obtido='Repor' esperado='Repor'
+OK    Estoque!H10 saldo P006: obtido=1.4000000000000001 esperado=1.4000000000000001
+OK    Estoque!J10 valor a custo P006: obtido=34.300000000000004 esperado=34.300000000000004
+OK    Estoque!L10 situação P006: obtido='Repor' esperado='Repor'
+OK    Estoque!H11 saldo P007: obtido=9.0 esperado=9.0
+OK    Estoque!J11 valor a custo P007: obtido=134.1 esperado=134.1
+OK    Estoque!L11 situação P007: obtido='OK' esperado='OK'
+OK    Estoque!H12 saldo P008: obtido=3.0 esperado=3.0
+OK    Estoque!J12 valor a custo P008: obtido=25.200000000000003 esperado=25.200000000000003
+OK    Estoque!L12 situação P008: obtido='Repor' esperado='Repor'
+OK    Validade: quantidade de lotes: obtido=11 esperado=11
+OK    Validade!C5 lote: obtido='R0311' esperado='R0311'
+OK    Validade!G5 restante R0311: obtido=18.0 esperado=18.0
+OK    Validade!H5 dias R0311: obtido=161.0 esperado=161
+OK    Validade!I5 situação R0311: obtido='OK' esperado='OK'
+OK    Validade!C6 lote: obtido='L0511' esperado='L0511'
+OK    Validade!G6 restante L0511: obtido=4.0 esperado=4.0
+OK    Validade!H6 dias L0511: obtido=-2.0 esperado=-2
+OK    Validade!I6 situação L0511: obtido='Vencido' esperado='Vencido'
+OK    Validade!C7 lote: obtido='Q1011' esperado='Q1011'
+OK    Validade!G7 restante Q1011: obtido=1.4 esperado=1.4
+OK    Validade!H7 dias Q1011: obtido=8.0 esperado=8
+OK    Validade!I7 situação Q1011: obtido='Vence em 30 dias' esperado='Vence em 30 dias'
+OK    Validade!C8 lote: obtido='PF1411' esperado='PF1411'
+OK    Validade!G8 restante PF1411: obtido=0.0 esperado=0.0
+OK    Validade!H8 dias PF1411: obtido=-4.0 esperado=-4
+OK    Validade!I8 situação PF1411: obtido='Esgotado' esperado='Esgotado'
+OK    Validade!C9 lote: obtido='PR2011' esperado='PR2011'
+OK    Validade!G9 restante PR2011: obtido=1.4000000000000001 esperado=1.4000000000000001
+OK    Validade!H9 dias PR2011: obtido=5.0 esperado=5
+OK    Validade!I9 situação PR2011: obtido='Vence em 30 dias' esperado='Vence em 30 dias'
+OK    Validade!C10 lote: obtido='C2111' esperado='C2111'
+OK    Validade!G10 restante C2111: obtido=12.0 esperado=12.0
+OK    Validade!H10 dias C2111: obtido=258.0 esperado=258
+OK    Validade!I10 situação C2111: obtido='OK' esperado='OK'
+OK    Validade!C11 lote: obtido='Y2411' esperado='Y2411'
+OK    Validade!G11 restante Y2411: obtido=8.0 esperado=8.0
+OK    Validade!H11 dias Y2411: obtido=14.0 esperado=14
+OK    Validade!I11 situação Y2411: obtido='Vence em 30 dias' esperado='Vence em 30 dias'
+OK    Validade!C12 lote: obtido='O2511' esperado='O2511'
+OK    Validade!G12 restante O2511: obtido=3.0 esperado=3.0
+OK    Validade!H12 dias O2511: obtido=20.0 esperado=20
+OK    Validade!I12 situação O2511: obtido='Vence em 30 dias' esperado='Vence em 30 dias'
+OK    Validade!C13 lote: obtido='L2811' esperado='L2811'
+OK    Validade!G13 restante L2811: obtido=30.0 esperado=30.0
+OK    Validade!H13 dias L2811: obtido=15.0 esperado=15
+OK    Validade!I13 situação L2811: obtido='Vence em 30 dias' esperado='Vence em 30 dias'
+OK    Validade!C14 lote: obtido='PF2911' esperado='PF2911'
+OK    Validade!G14 restante PF2911: obtido=12.0 esperado=12.0
+OK    Validade!H14 dias PF2911: obtido=6.0 esperado=6
+OK    Validade!I14 situação PF2911: obtido='Vence em 30 dias' esperado='Vence em 30 dias'
+OK    Validade!C15 lote: obtido='R3011' esperado='R3011'
+OK    Validade!G15 restante R3011: obtido=24.0 esperado=24.0
+OK    Validade!H15 dias R3011: obtido=202.0 esperado=202
+OK    Validade!I15 situação R3011: obtido='OK' esperado='OK'
+OK    Resumo!B4 produtos: obtido=8 esperado=8
+OK    Resumo!B5 movimentações: obtido=21 esperado=21
+OK    Resumo!B6 total de itens: obtido=110.8 esperado=110.80000000000001
+OK    Resumo!B7 valor a custo: obtido=627.12 esperado=627.1200000000001
+OK    Resumo!B8 valor a preço de venda: obtido=953.28 esperado=953.2800000000001
+OK    Resumo!B9 produtos para repor: obtido=4 esperado=4
+OK    Resumo!B10 lotes vencidos: obtido=1 esperado=1
+OK    Resumo!B11 lotes a vencer em 30 dias: obtido=6 esperado=6
+OK    Resumo!A15 repor: obtido='P003' esperado='P003'
+OK    Resumo!E15 falta: obtido=2.0 esperado=2.0
+OK    Resumo!A16 repor: obtido='P005' esperado='P005'
+OK    Resumo!E16 falta: obtido=0.6000000000000001 esperado=0.6000000000000001
+OK    Resumo!A17 repor: obtido='P006' esperado='P006'
+OK    Resumo!E17 falta: obtido=0.5999999999999999 esperado=0.5999999999999999
+OK    Resumo!A18 repor: obtido='P008' esperado='P008'
+OK    Resumo!E18 falta: obtido=1.0 esperado=1.0
+OK    Resumo!A19 vazio: obtido=None esperado=None
+OK    Resumo!G5 gráfico: obtido='Refrigerante lata 350 ml' esperado='Refrigerante lata 350 ml'
+OK    Resumo!H5 gráfico saldo: obtido=42.0 esperado=42.0
+OK    Resumo!G6 gráfico: obtido='Leite integral 1 L' esperado='Leite integral 1 L'
+OK    Resumo!H6 gráfico saldo: obtido=34.0 esperado=34.0
+OK    Resumo!G7 gráfico: obtido='Pão de forma 500 g' esperado='Pão de forma 500 g'
+OK    Resumo!H7 gráfico saldo: obtido=12.0 esperado=12.0
+OK    Resumo!G8 gráfico: obtido='Café torrado 500 g' esperado='Café torrado 500 g'
+OK    Resumo!H8 gráfico saldo: obtido=9.0 esperado=9.0
+OK    Resumo!G9 gráfico: obtido='Iogurte natural 170 g' esperado='Iogurte natural 170 g'
+OK    Resumo!H9 gráfico saldo: obtido=8.0 esperado=8.0
+OK    Resumo!G10 gráfico: obtido='Ovos brancos' esperado='Ovos brancos'
+OK    Resumo!H10 gráfico saldo: obtido=3.0 esperado=3.0
+OK    Resumo!G11 gráfico: obtido='Presunto cozido' esperado='Presunto cozido'
+OK    Resumo!H11 gráfico saldo: obtido=1.4000000000000001 esperado=1.4000000000000001
+OK    Resumo!G12 gráfico: obtido='Queijo mussarela' esperado='Queijo mussarela'
+OK    Resumo!H12 gráfico saldo: obtido=1.4 esperado=1.4
+OK    Estoque!M5 lotes vencidos P001: obtido=1 esperado=1
+
+Tudo confere.
+exit=0
