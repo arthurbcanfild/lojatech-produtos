@@ -16,7 +16,7 @@ CAPA = BASE + EXTRA + """
     <div class="h" style="font-size:88px">TecBot<br><span style="color:#57f287">Pro</span></div></div>
   <div class="h" style="font-size:34px;margin-top:22px;color:#fff">Bot de Discord 24h</div>
   <p style="font-size:24px;color:#cfcdf0;margin:24px 0 26px;line-height:1.35">Tudo do básico, mais níveis, salas de voz temporárias, recrutamento, bate-ponto e moderação automática.</p>
-  <span class="tag on">30 ou 90 dias</span><span class="tag">Ativa com /ativar</span><br>
+  <span class="tag on">Plano de 30 dias</span><span class="tag">Ativa com /ativar</span><br>
   <span class="tag">Hospedado por nós</span><span class="tag">Sem instalar nada</span>
 </div>
 <div style="position:absolute;right:64px;top:72px;width:520px" class="dc">
@@ -114,7 +114,7 @@ body{background:#0d0a26}
   <p style="font-size:26px;color:#d9d7f5;margin:22px 0 34px;line-height:1.35;width:540px">Níveis, salas de voz, recrutamento, bate&#8209;ponto e anti&#8209;raid. Você adiciona, ativa com um código e pronto.</p>
   <div style="display:flex;align-items:flex-end;gap:16px">
     <div class="h" style="font-size:64px;color:#57f287">R$ 14,90</div>
-    <div style="font-size:22px;color:#d9d7f5;padding-bottom:10px">por 30 dias<br><span style="color:#a7a4d6">ou 90 dias por R$ 39,90</span></div>
+    <div style="font-size:22px;color:#d9d7f5;padding-bottom:10px">por 30 dias<br><span style="color:#a7a4d6">básico por R$ 9,90</span></div>
   </div>
 </div>
 <img src="robo.svg" style="position:absolute;left:770px;top:150px;width:360px">
