@@ -20,6 +20,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--liberar", nargs="*", default=None, help="IDs de servidores nossos que não precisam de plano")
     p.add_argument("--canal-backup", default=None, help="ID do canal (num servidor nosso) que recebe os backups")
+    p.add_argument("--plano", choices=["free", "gold", "platinum"], default="platinum",
+                   help="plano da Discloud: free (100 MB, sem reinício), gold (256 MB, sem reinício), "
+                        "platinum (256 MB, reinicia sozinho; é o que está no discloud.config)")
     a = p.parse_args()
 
     arq = next((c for c in CANDIDATOS if c.exists()), None)
@@ -43,7 +46,13 @@ def main():
     destino.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
         for nome in ARQUIVOS:
-            z.write(PASTA / nome, nome)
+            if nome == "discloud.config" and a.plano != "platinum":
+                troca = {"RAM": "RAM=100" if a.plano == "free" else "RAM=256", "AUTORESTART": "AUTORESTART=false"}
+                linhas = (PASTA / nome).read_text(encoding="utf-8").splitlines()
+                texto = "\n".join(troca.get(l.split("=", 1)[0], l) for l in linhas) + "\n"
+                z.writestr(nome, texto)
+            else:
+                z.write(PASTA / nome, nome)
         z.writestr("config.json", json.dumps(publicado, ensure_ascii=False, indent=2))
     print(f"Pronto: {destino}")
     print(f"Servidores liberados: {publicado.get('servidores_liberados', [])} | canal de backup: {publicado.get('canal_backup', 'nenhum')}")
