@@ -18,23 +18,52 @@ import discord
 from discord import app_commands
 from discord.ext import commands, tasks
 
+import licencas
+
 PASTA = Path(__file__).resolve().parent
 ARQ_CONFIG = PASTA / "config.json"
 if not ARQ_CONFIG.exists() and (PASTA.parent / "servidor-discord" / "config.json").exists():
     ARQ_CONFIG = PASTA.parent / "servidor-discord" / "config.json"  # mesmo app da LojaTech
-ARQ_DADOS = PASTA / "dados.json"
+CONFIG = json.loads(ARQ_CONFIG.read_text(encoding="utf-8")) if ARQ_CONFIG.exists() else {}
+ARQ_DADOS = PASTA / CONFIG.get("arquivo_dados", "dados.json")
 COR = 0x5865F2
+
+# Plano por servidor (veja licencas.py). Sem "segredo_codigos" no config, o bot fica liberado em todo servidor,
+# como era antes (uso próprio). Com ele, cada servidor precisa de um código de /ativar.
+SEGREDO = CONFIG.get("segredo_codigos", "").encode()
+LIBERADOS = [int(g) for g in CONFIG.get("servidores_liberados", [])]  # servidores nossos, sem plano
+CANAL_BACKUP = int(CONFIG.get("canal_backup", 0) or 0)  # canal num servidor nosso que recebe cópia dos dados
+LOJA = CONFIG.get("onde_comprar", "no anúncio da LojaTech na GGMAX")
+COMANDOS_LIVRES = {"ativar", "plano", "ajuda"}
+SEM_PLANO = ("Este servidor não tem plano ativo do bot. Um administrador ativa com `/ativar` e o código "
+             f"recebido na compra. Para comprar um código de 30 dias: {LOJA}.")
 
 
 # ---------- dados salvos (um arquivo JSON, por servidor) ----------
 
 def carregar_dados():
-    if ARQ_DADOS.exists():
-        return json.loads(ARQ_DADOS.read_text(encoding="utf-8"))
-    return {"servidores": {}, "sorteios": {}}
+    dados = json.loads(ARQ_DADOS.read_text(encoding="utf-8")) if ARQ_DADOS.exists() else {}
+    for chave in ("servidores", "sorteios", "licencas", "codigos_usados"):
+        dados.setdefault(chave, {})
+    dados.setdefault("comandos_locais_limpos", [])
+    return dados
 
 
 DADOS = carregar_dados()
+
+
+def servidor_ativo(guild_id):
+    if not SEGREDO:
+        return True
+    return licencas.ativo(DADOS, guild_id, time.time(), LIBERADOS)
+
+
+async def sem_plano(interaction: discord.Interaction) -> bool:
+    """Para botões: responde e devolve True se o servidor está sem plano."""
+    if servidor_ativo(interaction.guild_id):
+        return False
+    await interaction.response.send_message(SEM_PLANO, ephemeral=True)
+    return True
 
 
 def salvar():
@@ -71,6 +100,8 @@ class BotaoCargo(discord.ui.DynamicItem[discord.ui.Button], template=r"cargo:(?P
         return cls(int(match["id"]), item.label or "Cargo")
 
     async def callback(self, interaction: discord.Interaction):
+        if await sem_plano(interaction):
+            return
         cargo = interaction.guild.get_role(self.cargo_id)
         if cargo is None:
             return await interaction.response.send_message("Esse cargo não existe mais.", ephemeral=True)
@@ -98,6 +129,8 @@ class BotaoSorteio(discord.ui.DynamicItem[discord.ui.Button], template=r"sorteio
         return cls(int(match["id"]))
 
     async def callback(self, interaction: discord.Interaction):
+        if await sem_plano(interaction):
+            return
         s = DADOS["sorteios"].get(str(self.sorteio_id))
         if not s or s.get("encerrado"):
             return await interaction.response.send_message("Esse sorteio já terminou.", ephemeral=True)
@@ -118,6 +151,8 @@ class PainelTicket(discord.ui.View):
 
     @discord.ui.button(label="Abrir ticket", emoji="📩", style=discord.ButtonStyle.primary, custom_id="ticket:abrir")
     async def abrir(self, interaction: discord.Interaction, _):
+        if await sem_plano(interaction):
+            return
         guild, membro = interaction.guild, interaction.user
         conf = cfg(guild.id).get("ticket", {})
         for canal in guild.text_channels:
@@ -171,6 +206,22 @@ class FecharTicket(discord.ui.View):
 
 # ---------- bot ----------
 
+class Arvore(app_commands.CommandTree):
+    """Bloqueia os comandos (menos /ativar, /plano e /ajuda) em servidor sem plano."""
+
+    async def interaction_check(self, interaction: discord.Interaction) -> bool:
+        comando = interaction.command.qualified_name.split()[0] if interaction.command else ""
+        if comando in COMANDOS_LIVRES or servidor_ativo(interaction.guild_id):
+            return True
+        await interaction.response.send_message(SEM_PLANO, ephemeral=True)
+        return False
+
+    async def on_error(self, interaction, error):
+        if isinstance(error, app_commands.CheckFailure):
+            return  # já respondido acima
+        await super().on_error(interaction, error)
+
+
 class Bot(commands.Bot):
     async def setup_hook(self):
         self.add_view(PainelTicket())
@@ -178,21 +229,41 @@ class Bot(commands.Bot):
         self.add_dynamic_items(BotaoCargo, BotaoSorteio)
         self.tree.add_command(grupo_config)
         self.tree.add_command(grupo_painel)
+        # Comandos globais: um só registro vale para todos os servidores (por servidor estoura o limite do Discord).
+        await self.tree.sync()
         verificar_sorteios.start()
-
-    async def sincronizar(self, guild):
-        self.tree.copy_global_to(guild=guild)
-        await self.tree.sync(guild=guild)
+        if SEGREDO:
+            verificar_planos.start()
+        if CANAL_BACKUP:
+            backup_diario.start()
 
     async def on_ready(self):
+        # A versão antiga registrava os comandos em cada servidor; isso duplicaria com os globais. Limpa uma vez.
         for g in self.guilds:
-            await self.sincronizar(g)
+            if str(g.id) in DADOS["comandos_locais_limpos"]:
+                continue
+            try:
+                if await self.tree.fetch_commands(guild=g):
+                    self.tree.clear_commands(guild=g)
+                    await self.tree.sync(guild=g)
+                DADOS["comandos_locais_limpos"].append(str(g.id))
+            except discord.HTTPException as erro:
+                print(f"Não consegui limpar os comandos antigos de {g.name}: {erro}")
+        salvar()
         print(f"Bot online como {self.user} em {len(self.guilds)} servidor(es).")
 
     async def on_guild_join(self, guild):
-        await self.sincronizar(guild)
+        DADOS["comandos_locais_limpos"].append(str(guild.id))
+        salvar()
+        if servidor_ativo(guild.id):
+            return
+        texto = ("Obrigado por adicionar o bot! Para ligar as funções, um administrador usa `/ativar` com o código "
+                 f"recebido na compra. Depois, `/ajuda` mostra tudo. Para comprar um código: {LOJA}.")
+        await avisar_servidor(guild, texto)
 
     async def on_member_join(self, membro):
+        if not servidor_ativo(membro.guild.id):
+            return
         conf = cfg(membro.guild.id).get("boas_vindas")
         if not conf:
             return
@@ -216,7 +287,71 @@ class Bot(commands.Bot):
 intents = discord.Intents.default()
 intents.members = True          # entrada de membros (boas-vindas)
 intents.message_content = True  # histórico do ticket ao fechar
-bot = Bot(command_prefix=commands.when_mentioned, intents=intents)
+bot = Bot(command_prefix=commands.when_mentioned, intents=intents, tree_cls=Arvore)
+
+
+async def avisar_servidor(guild, texto):
+    """Manda um aviso no canal de logs; sem ele, no canal de sistema; sem os dois, na DM do dono."""
+    for canal in (guild.get_channel(cfg(guild.id).get("logs") or 0), guild.system_channel):
+        if canal and canal.permissions_for(guild.me).send_messages:
+            try:
+                return await canal.send(embed=discord.Embed(description=texto, color=COR))
+            except discord.HTTPException:
+                pass
+    dono = guild.owner
+    if dono is None and guild.owner_id:
+        try:
+            dono = await guild.fetch_member(guild.owner_id)
+        except discord.HTTPException:
+            dono = None
+    if dono:
+        try:
+            await dono.send(f"**{guild.name}**: {texto}")
+        except discord.HTTPException:
+            pass
+
+
+async def enviar_backup(motivo):
+    canal = bot.get_channel(CANAL_BACKUP) if CANAL_BACKUP else None
+    if canal is None:
+        return
+    salvar()
+    nome = f"dados-{time.strftime('%Y%m%d-%H%M')}.json"
+    try:
+        await canal.send(f"Backup ({motivo})", file=discord.File(ARQ_DADOS, filename=nome))
+    except discord.HTTPException as erro:
+        print(f"Backup não enviado: {erro}")
+
+
+@tasks.loop(hours=24)
+async def backup_diario():
+    await enviar_backup("diário")
+
+
+@tasks.loop(minutes=30)
+async def verificar_planos():
+    pendentes = licencas.avisos_pendentes(DADOS, time.time())
+    if not pendentes:
+        return
+    salvar()
+    for gid, tipo in pendentes:
+        guild = bot.get_guild(int(gid))
+        if guild is None:
+            continue
+        ate = int(licencas.vencimento(DADOS, gid) or 0)
+        if tipo == "vencendo":
+            texto = (f"O plano do bot neste servidor vence <t:{ate}:R> (<t:{ate}:f>). Para renovar, compre outro "
+                     f"código de 30 dias {LOJA} e use `/ativar`. Os dias novos somam aos que faltam.")
+        else:
+            texto = (f"O plano do bot neste servidor venceu. As funções estão pausadas e as configurações ficam "
+                     f"guardadas. Para voltar, compre um código {LOJA} e use `/ativar`.")
+        await avisar_servidor(guild, texto)
+
+
+@backup_diario.before_loop
+@verificar_planos.before_loop
+async def esperar_pronto():
+    await bot.wait_until_ready()
 
 ADMIN = discord.Permissions(administrator=True)
 grupo_config = app_commands.Group(name="config", description="Configurações do bot", guild_only=True, default_permissions=ADMIN)
@@ -337,9 +472,52 @@ async def antes_dos_sorteios():
     await bot.wait_until_ready()
 
 
+LIMITE_ATIVAR = licencas.Limite(maximo=5, janela=600)
+
+
+@bot.tree.command(name="ativar", description="Ativa ou renova o plano do bot neste servidor com o código da compra")
+@app_commands.guild_only()
+@app_commands.default_permissions(manage_guild=True)
+@app_commands.describe(codigo="Código recebido na compra, no formato LT-XXXX-XXXX-XXXX-XXXX")
+async def ativar(interaction: discord.Interaction, codigo: str):
+    if not SEGREDO:
+        return await interaction.response.send_message("Este bot não usa códigos: já está liberado.", ephemeral=True)
+    agora = time.time()
+    if not LIMITE_ATIVAR.permitir(interaction.guild_id, agora):
+        return await interaction.response.send_message("Muitas tentativas. Espere 10 minutos e tente de novo.",
+                                                       ephemeral=True)
+    ok, resultado = licencas.ativar(DADOS, interaction.guild_id, SEGREDO, codigo, agora)
+    if not ok:
+        motivo = {"invalido": "Código inválido. Confira se copiou inteiro (LT-XXXX-XXXX-XXXX-XXXX).",
+                  "usado": "Esse código já foi usado. Cada código vale uma vez."}[resultado]
+        return await interaction.response.send_message(motivo, ephemeral=True)
+    salvar()
+    ate = int(resultado)
+    await interaction.response.send_message(
+        f"Plano ativo até <t:{ate}:f> (<t:{ate}:R>). Use `/ajuda` para ver os comandos.", ephemeral=True)
+    await registrar_log(interaction.guild, f"✅ Plano ativado por {interaction.user.mention}, até <t:{ate}:f>.")
+    await enviar_backup(f"ativação em {interaction.guild.name}")
+
+
+@bot.tree.command(name="plano", description="Mostra até quando o plano do bot vale neste servidor")
+@app_commands.guild_only()
+async def plano(interaction: discord.Interaction):
+    if not SEGREDO or int(interaction.guild_id) in LIBERADOS:
+        texto = "Este servidor está liberado, sem prazo."
+    else:
+        ate = licencas.vencimento(DADOS, interaction.guild_id)
+        if ate and ate > time.time():
+            texto = f"Plano ativo até <t:{int(ate)}:f> (<t:{int(ate)}:R>)."
+        else:
+            texto = SEM_PLANO
+    await interaction.response.send_message(texto, ephemeral=True)
+
+
 @bot.tree.command(name="ajuda", description="Lista os comandos do bot")
 async def ajuda(interaction: discord.Interaction):
     texto = (
+        "**Plano**\n"
+        "`/ativar` ativa ou renova com o código da compra · `/plano` mostra até quando vale\n\n"
         "**Configuração (administradores)**\n"
         "`/config boas-vindas` mensagem e cargo automático para quem entra\n"
         "`/config logs` canal de registros (tickets e punições)\n\n"

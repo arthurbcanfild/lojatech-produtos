@@ -2,3 +2,5 @@ config.json
 dados.json
 dados.tmp
 __pycache__/
+codigos/
+dist/

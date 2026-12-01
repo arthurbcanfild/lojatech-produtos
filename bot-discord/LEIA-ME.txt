@@ -41,6 +41,25 @@ O que ele faz
    /painel anuncio      publica um anúncio em destaque (use \n para pular linha)
    Os comandos de configuração e painel aparecem só para administradores.
 
+5. VENDA COM PLANO DE 30 DIAS (bot da LojaTech hospedado na Discloud)
+   Um bot só atende todos os clientes. Cada servidor precisa de um código de ativação.
+   a) python gerar_codigos.py 50
+      Na primeira vez cria o "segredo_codigos" no config.json. Gera em codigos/ (fora do git):
+      lote-<data>.txt (os códigos) e estoque-<data>.txt (texto para o estoque automático da GGMAX,
+      um item por código, separados por @@@). Lotes novos não precisam de deploy.
+   b) python empacotar.py --liberar ID_DO_NOSSO_SERVIDOR [--canal-backup ID_DO_CANAL]
+      Gera dist/bot-lojatech.zip (tem o token: não mande para ninguém). Sem dados.json, para que uma
+      atualização não apague as ativações.
+   c) Discloud: painel > Upload do zip (primeira vez) ou Commit (atualização). O discloud.config já liga
+      o AUTORESTART (precisa do plano Platinum; o Gold não reinicia sozinho).
+   d) No servidor do cliente: /ativar CÓDIGO soma 30 dias (renovar antes de vencer soma ao que falta).
+      /plano mostra o prazo. Sem plano, só /ativar, /plano e /ajuda funcionam; fechar ticket também.
+      3 dias antes de vencer e no vencimento, o bot avisa no canal de logs (ou no de sistema, ou na DM do dono).
+   e) Com --canal-backup, o bot manda uma cópia do dados.json todo dia e a cada ativação para esse canal.
+   Testes: python test_licencas.py  e  python test_bot.py
+   Atenção: o montador de servidor (servidor-discord/montar.py) usa o mesmo bot. Se o cliente tem plano,
+   rode o montador com --ficar, senão o bot sai do servidor no fim da montagem.
+
 IMPORTANTE
 - O bot fica online só enquanto o programa está rodando. Para ficar 24 horas, deixe um
   computador ligado ou use uma hospedagem de bots em Python.
