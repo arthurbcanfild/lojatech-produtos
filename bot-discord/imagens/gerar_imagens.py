@@ -40,12 +40,12 @@ CAPA = BASE + """
   <div class="msg"><div class="av" style="background:#e67e22">VC</div><div>
     <span class="nome">você</span><span class="hora">hoje</span>
     <div style="margin-top:4px"><span class="cmd">/ativar</span> codigo: LT-XXXX-XXXX-XXXX-XXXX</div></div></div>
-  <div class="msg"><div class="av">LT</div><div>
-    <span class="nome">LojaTech</span><span class="bot">APP</span><span class="hora">hoje</span>
+  <div class="msg"><div class="av"><img src="avatar.png" style="width:100%;height:100%;border-radius:50%"></div><div>
+    <span class="nome">TecBot</span><span class="bot">APP</span><span class="hora">hoje</span>
     <div style="margin-top:4px">Plano ativo até 30 de dezembro de 2026 (em um mês). Use <span class="cmd">/ajuda</span> para ver os comandos.</div>
     <div class="eph">Somente você pode ver esta mensagem</div></div></div>
-  <div class="msg" style="margin-bottom:0"><div class="av">LT</div><div>
-    <span class="nome">LojaTech</span><span class="bot">APP</span><span class="hora">hoje</span>
+  <div class="msg" style="margin-bottom:0"><div class="av"><img src="avatar.png" style="width:100%;height:100%;border-radius:50%"></div><div>
+    <span class="nome">TecBot</span><span class="bot">APP</span><span class="hora">hoje</span>
     <div class="emb"><b>Atendimento</b>Clique no botão para abrir um ticket.</div>
     <span class="btn azul">📩 Abrir ticket</span></div></div>
 </div>
@@ -57,10 +57,10 @@ PASSOS = BASE + """
 <div style="position:absolute;left:72px;top:150px;display:grid;grid-template-columns:repeat(3,360px);gap:28px">
  <div><div class="h" style="font-size:24px;color:#57f287;margin-bottom:12px">1. Compre</div>
   <p style="font-size:18px;color:#cfcdf0;line-height:1.4;margin-bottom:16px">A entrega é automática: na hora chega o código de 30 dias e o link para adicionar o bot.</p>
-  <div class="dc" style="font-size:14px;padding:16px">Obrigado pela compra! Seu código de 30 dias do Bot LojaTech:<br><span class="mono" style="color:#fff">LT-XXXX-XXXX-XXXX-XXXX</span><br><br>Como ativar:<br>1. Adicione o bot ao seu servidor…<br>2. No servidor, digite /ativar e cole o código.</div></div>
+  <div class="dc" style="font-size:14px;padding:16px">Obrigado pela compra! Seu código de 30 dias do TecBot:<br><span class="mono" style="color:#fff">LT-XXXX-XXXX-XXXX-XXXX</span><br><br>Como ativar:<br>1. Adicione o bot ao seu servidor…<br>2. No servidor, digite /ativar e cole o código.</div></div>
  <div><div class="h" style="font-size:24px;color:#57f287;margin-bottom:12px">2. Ative</div>
   <p style="font-size:18px;color:#cfcdf0;line-height:1.4;margin-bottom:16px">Adicione o bot (precisa ser administrador) e use <span class="cmd">/ativar</span>. Não pedimos senha nem login.</p>
-  <div class="dc" style="font-size:14px;padding:16px"><span class="nome">LojaTech</span><span class="bot">APP</span><div style="margin-top:6px">Plano ativo até 30 de dezembro de 2026 (em um mês). Use <span class="cmd">/ajuda</span> para ver os comandos.</div></div></div>
+  <div class="dc" style="font-size:14px;padding:16px"><span class="nome">TecBot</span><span class="bot">APP</span><div style="margin-top:6px">Plano ativo até 30 de dezembro de 2026 (em um mês). Use <span class="cmd">/ajuda</span> para ver os comandos.</div></div></div>
  <div><div class="h" style="font-size:24px;color:#57f287;margin-bottom:12px">3. Configure</div>
   <p style="font-size:18px;color:#cfcdf0;line-height:1.4;margin-bottom:16px">Tudo pelos comandos de barra. Para renovar, outro código: os dias somam.</p>
   <div class="dc mono" style="font-size:14px;padding:16px;line-height:1.9;color:#c9cdfb">/config boas-vindas<br>/config logs<br>/painel ticket<br>/painel cargos<br>/painel sorteio<br>/painel anuncio<br>/limpar /castigo /banir</div></div>
@@ -73,21 +73,21 @@ PAINEIS = BASE + """
 <div class="h" style="position:absolute;left:72px;top:56px;font-size:54px">Painéis com botões</div>
 <p style="position:absolute;left:72px;top:126px;font-size:20px;color:#cfcdf0">Os botões continuam funcionando mesmo depois de o bot reiniciar.</p>
 <div style="position:absolute;left:72px;top:190px;width:560px" class="dc">
-  <div class="msg"><div class="av">LT</div><div><span class="nome">LojaTech</span><span class="bot">APP</span>
+  <div class="msg"><div class="av"><img src="avatar.png" style="width:100%;height:100%;border-radius:50%"></div><div><span class="nome">TecBot</span><span class="bot">APP</span>
     <div class="emb"><b>Atendimento</b>Clique no botão para abrir um ticket.</div><span class="btn azul">📩 Abrir ticket</span></div></div>
-  <div class="msg"><div class="av">LT</div><div><span class="nome">LojaTech</span><span class="bot">APP</span>
+  <div class="msg"><div class="av"><img src="avatar.png" style="width:100%;height:100%;border-radius:50%"></div><div><span class="nome">TecBot</span><span class="bot">APP</span>
     <div class="emb"><b>Escolha seus cargos</b>Clique para pegar ou tirar um cargo.</div>
     <span class="btn cinza">Notícias</span><span class="btn cinza">Eventos</span><span class="btn cinza">Sorteios</span></div></div>
-  <div class="msg" style="margin-bottom:0"><div class="av">LT</div><div><span class="nome">LojaTech</span><span class="bot">APP</span>
+  <div class="msg" style="margin-bottom:0"><div class="av"><img src="avatar.png" style="width:100%;height:100%;border-radius:50%"></div><div><span class="nome">TecBot</span><span class="bot">APP</span>
     <div class="emb"><b>🎉 Sorteio: Cargo VIP</b>Clique em <b style="display:inline">Participar</b>.<br>Termina em 2 dias. Vencedores: 1</div>
     <span class="btn verde">🎉 Participar</span></div></div>
 </div>
 <div style="position:absolute;right:64px;top:190px;width:520px" class="dc">
-  <div class="msg"><div class="av">LT</div><div><span class="nome">LojaTech</span><span class="bot">APP</span>
+  <div class="msg"><div class="av"><img src="avatar.png" style="width:100%;height:100%;border-radius:50%"></div><div><span class="nome">TecBot</span><span class="bot">APP</span>
     <div class="emb" style="border-color:#57f287">Bem-vindo(a), @novo_membro! Você é o membro número 128.</div></div></div>
-  <div class="msg"><div class="av">LT</div><div><span class="nome">LojaTech</span><span class="bot">APP</span>
+  <div class="msg"><div class="av"><img src="avatar.png" style="width:100%;height:100%;border-radius:50%"></div><div><span class="nome">TecBot</span><span class="bot">APP</span>
     <div class="emb"><b>Ticket aberto</b>Explique o que você precisa. A equipe responde por aqui.</div><span class="btn" style="background:#da373c">🔒 Fechar ticket</span></div></div>
-  <div class="msg" style="margin-bottom:0"><div class="av">LT</div><div><span class="nome">LojaTech</span><span class="bot">APP</span>
+  <div class="msg" style="margin-bottom:0"><div class="av"><img src="avatar.png" style="width:100%;height:100%;border-radius:50%"></div><div><span class="nome">TecBot</span><span class="bot">APP</span>
     <div class="emb">🔨 @moderador → castigo por 10 min em @usuario. Motivo: spam</div><div class="eph">no canal de registros</div></div></div>
 </div>
 <div class="nota">Ilustração com os textos reais do bot · nomes de exemplo</div>

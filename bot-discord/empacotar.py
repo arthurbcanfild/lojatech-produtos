@@ -13,7 +13,7 @@ from pathlib import Path
 
 PASTA = Path(__file__).resolve().parent
 CANDIDATOS = [PASTA / "config.json", PASTA.parent / "servidor-discord" / "config.json"]
-ARQUIVOS = ["bot.py", "licencas.py", "requirements.txt", "discloud.config"]
+ARQUIVOS = ["bot.py", "licencas.py", "pro.py", "requirements.txt", "discloud.config"]
 
 
 def main():

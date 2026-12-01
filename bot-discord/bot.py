@@ -19,6 +19,7 @@ from discord import app_commands
 from discord.ext import commands, tasks
 
 import licencas
+import pro
 
 PASTA = Path(__file__).resolve().parent
 ARQ_CONFIG = PASTA / "config.json"
@@ -35,6 +36,7 @@ LIBERADOS = [int(g) for g in CONFIG.get("servidores_liberados", [])]  # servidor
 CANAL_BACKUP = int(CONFIG.get("canal_backup", 0) or 0)  # canal num servidor nosso que recebe cópia dos dados
 LOJA = CONFIG.get("onde_comprar", "no anúncio da LojaTech na GGMAX")
 COMANDOS_LIVRES = {"ativar", "plano", "ajuda"}
+COMANDOS_PRO = {"pro", "rank", "ranking", "sugerir"}  # só com plano Pro (pro.py)
 SEM_PLANO = ("Este servidor não tem plano ativo do bot. Um administrador ativa com `/ativar` e o código "
              f"recebido na compra. Para comprar um código de 30 dias: {LOJA}.")
 
@@ -56,6 +58,12 @@ def servidor_ativo(guild_id):
     if not SEGREDO:
         return True
     return licencas.ativo(DADOS, guild_id, time.time(), LIBERADOS)
+
+
+def servidor_pro(guild_id):
+    if not SEGREDO:
+        return True
+    return licencas.pro_ativo(DADOS, guild_id, time.time(), LIBERADOS)
 
 
 async def sem_plano(interaction: discord.Interaction) -> bool:
@@ -145,40 +153,66 @@ class BotaoSorteio(discord.ui.DynamicItem[discord.ui.Button], template=r"sorteio
         await interaction.response.send_message(msg, ephemeral=True)
 
 
+async def abrir_ticket(interaction: discord.Interaction, equipe_id: int = 0, categoria_id: int = 0):
+    """Cria o canal privado do ticket. Vale a configuração de /painel ticket; sem ela, a equipe e a categoria
+    que vêm no botão (painéis postados pelo montador de servidor, servidor-discord/montar.py --paineis)."""
+    if await sem_plano(interaction):
+        return
+    guild, membro = interaction.guild, interaction.user
+    conf = cfg(guild.id).get("ticket") or {"equipe": equipe_id, "categoria": categoria_id}
+    for canal in guild.text_channels:
+        if canal.topic == f"ticket:{membro.id}":
+            return await interaction.response.send_message(f"Você já tem um ticket aberto: {canal.mention}", ephemeral=True)
+    equipe = guild.get_role(conf.get("equipe") or 0)
+    categoria = guild.get_channel(conf.get("categoria") or 0)
+    permissoes = {
+        guild.default_role: discord.PermissionOverwrite(view_channel=False),
+        membro: discord.PermissionOverwrite(view_channel=True, send_messages=True, attach_files=True, read_message_history=True),
+        guild.me: discord.PermissionOverwrite(view_channel=True, send_messages=True, manage_channels=True, read_message_history=True),
+    }
+    if equipe:
+        permissoes[equipe] = discord.PermissionOverwrite(view_channel=True, send_messages=True, read_message_history=True)
+    nome = re.sub(r"[^a-z0-9-]", "", f"ticket-{membro.name}".lower())[:90] or f"ticket-{membro.id}"
+    try:
+        canal = await guild.create_text_channel(nome, overwrites=permissoes, topic=f"ticket:{membro.id}",
+                                                category=categoria if isinstance(categoria, discord.CategoryChannel) else None)
+    except discord.Forbidden:
+        return await interaction.response.send_message("Não tenho permissão para criar canais.", ephemeral=True)
+    aviso = f"{membro.mention} {equipe.mention if equipe else ''}".strip()
+    embed = discord.Embed(title="Ticket aberto", color=COR,
+                          description=conf.get("mensagem") or "Explique o que você precisa. A equipe responde por aqui.")
+    await canal.send(aviso, embed=embed, view=FecharTicket())
+    await interaction.response.send_message(f"Ticket criado: {canal.mention}", ephemeral=True)
+    await registrar_log(guild, f"📩 Ticket aberto por {membro.mention}: {canal.mention}")
+
+
 class PainelTicket(discord.ui.View):
+    """Painel antigo de /painel ticket (custom_id fixo): a equipe e a categoria vêm da config do servidor."""
+
     def __init__(self):
         super().__init__(timeout=None)
 
     @discord.ui.button(label="Abrir ticket", emoji="📩", style=discord.ButtonStyle.primary, custom_id="ticket:abrir")
     async def abrir(self, interaction: discord.Interaction, _):
-        if await sem_plano(interaction):
-            return
-        guild, membro = interaction.guild, interaction.user
-        conf = cfg(guild.id).get("ticket", {})
-        for canal in guild.text_channels:
-            if canal.topic == f"ticket:{membro.id}":
-                return await interaction.response.send_message(f"Você já tem um ticket aberto: {canal.mention}", ephemeral=True)
-        equipe = guild.get_role(conf.get("equipe", 0))
-        categoria = guild.get_channel(conf.get("categoria", 0))
-        permissoes = {
-            guild.default_role: discord.PermissionOverwrite(view_channel=False),
-            membro: discord.PermissionOverwrite(view_channel=True, send_messages=True, attach_files=True, read_message_history=True),
-            guild.me: discord.PermissionOverwrite(view_channel=True, send_messages=True, manage_channels=True, read_message_history=True),
-        }
-        if equipe:
-            permissoes[equipe] = discord.PermissionOverwrite(view_channel=True, send_messages=True, read_message_history=True)
-        nome = re.sub(r"[^a-z0-9-]", "", f"ticket-{membro.name}".lower())[:90] or f"ticket-{membro.id}"
-        try:
-            canal = await guild.create_text_channel(nome, overwrites=permissoes, topic=f"ticket:{membro.id}",
-                                                    category=categoria if isinstance(categoria, discord.CategoryChannel) else None)
-        except discord.Forbidden:
-            return await interaction.response.send_message("Não tenho permissão para criar canais.", ephemeral=True)
-        aviso = f"{membro.mention} {equipe.mention if equipe else ''}".strip()
-        embed = discord.Embed(title="Ticket aberto", color=COR,
-                              description=conf.get("mensagem") or "Explique o que você precisa. A equipe responde por aqui.")
-        await canal.send(aviso, embed=embed, view=FecharTicket())
-        await interaction.response.send_message(f"Ticket criado: {canal.mention}", ephemeral=True)
-        await registrar_log(guild, f"📩 Ticket aberto por {membro.mention}: {canal.mention}")
+        await abrir_ticket(interaction)
+
+
+class BotaoTicket(discord.ui.DynamicItem[discord.ui.Button],
+                  template=r"ticket:abrir:(?P<equipe>\d+):(?P<categoria>\d+)"):
+    """Botão de ticket que leva a equipe e a categoria no custom_id (0 = nenhuma). Funciona sem ninguém rodar
+    /painel ticket: é o que o montador posta nos servidores temáticos."""
+
+    def __init__(self, equipe_id: int = 0, categoria_id: int = 0):
+        super().__init__(discord.ui.Button(label="Abrir ticket", emoji="📩", style=discord.ButtonStyle.primary,
+                                           custom_id=f"ticket:abrir:{equipe_id}:{categoria_id}"))
+        self.equipe_id, self.categoria_id = equipe_id, categoria_id
+
+    @classmethod
+    async def from_custom_id(cls, interaction, item, match):
+        return cls(int(match["equipe"]), int(match["categoria"]))
+
+    async def callback(self, interaction: discord.Interaction):
+        await abrir_ticket(interaction, self.equipe_id, self.categoria_id)
 
 
 class FecharTicket(discord.ui.View):
@@ -190,8 +224,11 @@ class FecharTicket(discord.ui.View):
         canal, guild = interaction.channel, interaction.guild
         dono = canal.topic.split(":", 1)[1] if canal.topic and canal.topic.startswith("ticket:") else None
         equipe = guild.get_role(cfg(guild.id).get("ticket", {}).get("equipe", 0))
+        # A equipe do botão (BotaoTicket) não fica na config: é o cargo que recebeu acesso ao canal do ticket
+        com_acesso = {alvo.id for alvo, perm in canal.overwrites.items() if perm.view_channel}
         pode = (str(interaction.user.id) == dono or interaction.user.guild_permissions.manage_channels
-                or (equipe and equipe in interaction.user.roles))
+                or (equipe and equipe in interaction.user.roles)
+                or any(cargo.id in com_acesso for cargo in interaction.user.roles))
         if not pode:
             return await interaction.response.send_message("Só quem abriu o ticket ou a equipe pode fechar.", ephemeral=True)
         await interaction.response.send_message("Fechando o ticket em 5 segundos...")
@@ -211,6 +248,11 @@ class Arvore(app_commands.CommandTree):
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         comando = interaction.command.qualified_name.split()[0] if interaction.command else ""
+        if comando in COMANDOS_PRO:
+            if servidor_pro(interaction.guild_id):
+                return True
+            await interaction.response.send_message(pro.SO_PRO, ephemeral=True)
+            return False
         if comando in COMANDOS_LIVRES or servidor_ativo(interaction.guild_id):
             return True
         await interaction.response.send_message(SEM_PLANO, ephemeral=True)
@@ -226,9 +268,10 @@ class Bot(commands.Bot):
     async def setup_hook(self):
         self.add_view(PainelTicket())
         self.add_view(FecharTicket())
-        self.add_dynamic_items(BotaoCargo, BotaoSorteio)
+        self.add_dynamic_items(BotaoCargo, BotaoSorteio, BotaoTicket, *pro.DINAMICOS)
         self.tree.add_command(grupo_config)
         self.tree.add_command(grupo_painel)
+        await self.add_cog(pro.Pro(self, DADOS, salvar, cfg, servidor_pro, registrar_log))  # /pro, /rank, eventos
         # Comandos globais: um só registro vale para todos os servidores (por servidor estoura o limite do Discord).
         await self.tree.sync()
         verificar_sorteios.start()
@@ -330,7 +373,7 @@ async def backup_diario():
 
 @tasks.loop(minutes=30)
 async def verificar_planos():
-    pendentes = licencas.avisos_pendentes(DADOS, time.time())
+    pendentes = licencas.avisos_pendentes(DADOS, time.time(), incluir_pro=True)
     if not pendentes:
         return
     salvar()
@@ -339,7 +382,15 @@ async def verificar_planos():
         if guild is None:
             continue
         ate = int(licencas.vencimento(DADOS, gid) or 0)
-        if tipo == "vencendo":
+        pro_ate = int(licencas.vencimento_pro(DADOS, gid) or 0)
+        if tipo == "pro_vencendo":
+            texto = (f"O plano Pro do bot neste servidor vence <t:{pro_ate}:R> (<t:{pro_ate}:f>). Depois disso o "
+                     f"servidor continua no plano básico até <t:{ate}:f>. Para manter o Pro, compre outro código Pro "
+                     f"{LOJA} e use `/ativar`.")
+        elif tipo == "pro_vencido":
+            texto = (f"O plano Pro do bot neste servidor venceu: os recursos Pro estão pausados e as configurações "
+                     f"ficam guardadas. O plano básico segue até <t:{ate}:f>.")
+        elif tipo == "vencendo":
             texto = (f"O plano do bot neste servidor vence <t:{ate}:R> (<t:{ate}:f>). Para renovar, compre outro "
                      f"código de 30 dias {LOJA} e use `/ativar`. Os dias novos somam aos que faltam.")
         else:
@@ -493,9 +544,16 @@ async def ativar(interaction: discord.Interaction, codigo: str):
         return await interaction.response.send_message(motivo, ephemeral=True)
     salvar()
     ate = int(resultado)
-    await interaction.response.send_message(
-        f"Plano ativo até <t:{ate}:f> (<t:{ate}:R>). Use `/ajuda` para ver os comandos.", ephemeral=True)
-    await registrar_log(interaction.guild, f"✅ Plano ativado por {interaction.user.mention}, até <t:{ate}:f>.")
+    if licencas.ler_codigo_completo(SEGREDO, codigo)[2]:
+        pro_ate = int(licencas.vencimento_pro(DADOS, interaction.guild_id))
+        texto = (f"Plano **Pro** ativo até <t:{pro_ate}:f> (<t:{pro_ate}:R>). Use `/ajuda` para ver os comandos; "
+                 "os do Pro começam com `/pro`.")
+        if ate > pro_ate:
+            texto += f" Depois disso, o plano básico continua até <t:{ate}:f>."
+    else:
+        texto = f"Plano ativo até <t:{ate}:f> (<t:{ate}:R>). Use `/ajuda` para ver os comandos."
+    await interaction.response.send_message(texto, ephemeral=True)
+    await registrar_log(interaction.guild, f"✅ Código ativado por {interaction.user.mention}. {texto.split('. Use')[0]}.")
     await enviar_backup(f"ativação em {interaction.guild.name}")
 
 
@@ -506,8 +564,13 @@ async def plano(interaction: discord.Interaction):
         texto = "Este servidor está liberado, sem prazo."
     else:
         ate = licencas.vencimento(DADOS, interaction.guild_id)
-        if ate and ate > time.time():
-            texto = f"Plano ativo até <t:{int(ate)}:f> (<t:{int(ate)}:R>)."
+        pro_ate = licencas.vencimento_pro(DADOS, interaction.guild_id)
+        if pro_ate and pro_ate > time.time():
+            texto = f"Plano **Pro** ativo até <t:{int(pro_ate)}:f> (<t:{int(pro_ate)}:R>)."
+            if ate and ate > pro_ate:
+                texto += f" Depois, plano básico até <t:{int(ate)}:f>."
+        elif ate and ate > time.time():
+            texto = f"Plano básico ativo até <t:{int(ate)}:f> (<t:{int(ate)}:R>)."
         else:
             texto = SEM_PLANO
     await interaction.response.send_message(texto, ephemeral=True)
@@ -527,7 +590,16 @@ async def ajuda(interaction: discord.Interaction):
         "`/painel sorteio` sorteio com botão de participar\n"
         "`/painel anuncio` anúncio em destaque\n\n"
         "**Moderação**\n"
-        "`/limpar` `/castigo` `/expulsar` `/banir`"
+        "`/limpar` `/castigo` `/expulsar` `/banir`\n\n"
+        "**Plano Pro**\n"
+        "`/pro voz-temporaria` salas de voz que se criam e se apagam sozinhas\n"
+        "`/pro niveis` e `/pro nivel-cargo` XP por mensagem e cargo por nível · `/rank` `/ranking`\n"
+        "`/pro painel-verificacao` botão que libera o servidor para quem entra\n"
+        "`/pro automod` apaga convites, links, maiúsculas e spam\n"
+        "`/pro logs-detalhados` mensagens apagadas e editadas, entradas e saídas\n"
+        "`/pro painel-recrutamento` formulário com aprovar e recusar\n"
+        "`/pro painel-ponto` e `/pro ponto-relatorio` bate-ponto e horas\n"
+        "`/pro sugestoes` + `/sugerir` · `/pro youtube` aviso de vídeo novo"
     )
     await interaction.response.send_message(embed=discord.Embed(title="Comandos", description=texto, color=COR), ephemeral=True)
 

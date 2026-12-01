@@ -90,6 +90,49 @@ def test_avisos():
     assert L.avisos_pendentes(d2, AGORA + 3 * DIA) == []
 
 
+def test_pro():
+    # códigos básicos já vendidos (30 dias, sem o bit Pro) continuam iguais
+    b = L.gerar_codigo(S, 30, ident=b"\x01\x02\x03\x04")
+    assert L.ler_codigo_completo(S, b) == ("01020304", 30, False)
+    p = L.gerar_codigo(S, 30, ident=b"\x05\x06\x07\x08", pro=True)
+    assert L.ler_codigo_completo(S, p) == ("05060708", 30, True)
+    assert L.ler_codigo(S, p) == ("05060708", 30), "ler_codigo devolve os dias sem o bit Pro"
+    try:
+        L.gerar_codigo(S, 128)
+        raise AssertionError("128 dias não cabe com o bit Pro")
+    except ValueError:
+        pass
+    # Pro sozinho: os dois prazos andam juntos
+    d = {}
+    ok, ate = L.ativar(d, 1, S, L.gerar_codigo(S, 30, pro=True), AGORA)
+    assert ok and ate == AGORA + 30 * DIA and L.vencimento_pro(d, 1) == AGORA + 30 * DIA
+    assert L.pro_ativo(d, 1, AGORA) and L.ativo(d, 1, AGORA)
+    assert not L.pro_ativo(d, 1, AGORA + 30 * DIA)
+    # básico com 20 dias sobrando + Pro de 30: Pro até +30, básico continua mais 20 depois
+    d = {}
+    L.ativar(d, 2, S, L.gerar_codigo(S, 30), AGORA - 10 * DIA)        # básico até AGORA+20
+    L.ativar(d, 2, S, L.gerar_codigo(S, 30, pro=True), AGORA)
+    assert L.vencimento_pro(d, 2) == AGORA + 30 * DIA
+    assert L.vencimento(d, 2) == AGORA + 50 * DIA, "os 20 dias de básico não se perdem"
+    # básico comprado durante o Pro fica para depois do Pro; Pro renovado empurra o básico junto
+    L.ativar(d, 2, S, L.gerar_codigo(S, 30), AGORA + 1 * DIA)
+    assert L.vencimento(d, 2) == AGORA + 80 * DIA
+    L.ativar(d, 2, S, L.gerar_codigo(S, 30, pro=True), AGORA + 2 * DIA)
+    assert L.vencimento_pro(d, 2) == AGORA + 60 * DIA and L.vencimento(d, 2) == AGORA + 110 * DIA
+    # servidor liberado tem Pro; servidor sem nada não tem
+    assert L.pro_ativo({}, 9, AGORA, liberados=[9]) and not L.pro_ativo({}, 8, AGORA) and not L.pro_ativo({}, None, AGORA)
+    # avisos do Pro só quando o básico continua depois
+    av = L.avisos_pendentes(d, AGORA + 58 * DIA, incluir_pro=True)
+    assert ("2", "pro_vencendo") in av and ("2", "vencendo") not in av
+    assert L.avisos_pendentes(d, AGORA + 59 * DIA, incluir_pro=True) == []
+    assert ("2", "pro_vencido") in L.avisos_pendentes(d, AGORA + 61 * DIA, incluir_pro=True)
+    assert L.avisos_pendentes(d, AGORA + 62 * DIA) == [], "sem incluir_pro, comportamento antigo"
+    d3 = {}
+    L.ativar(d3, 3, S, L.gerar_codigo(S, 30, pro=True), AGORA)
+    assert L.avisos_pendentes(d3, AGORA + 28 * DIA, incluir_pro=True) == [("3", "vencendo")], \
+        "Pro e plano acabam juntos: um aviso só"
+
+
 def test_limite():
     lim = L.Limite(maximo=5, janela=600)
     assert all(lim.permitir(1, AGORA + i) for i in range(5))
