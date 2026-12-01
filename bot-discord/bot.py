@@ -20,6 +20,8 @@ from discord.ext import commands, tasks
 
 PASTA = Path(__file__).resolve().parent
 ARQ_CONFIG = PASTA / "config.json"
+if not ARQ_CONFIG.exists() and (PASTA.parent / "servidor-discord" / "config.json").exists():
+    ARQ_CONFIG = PASTA.parent / "servidor-discord" / "config.json"  # mesmo app da LojaTech
 ARQ_DADOS = PASTA / "dados.json"
 COR = 0x5865F2
 
